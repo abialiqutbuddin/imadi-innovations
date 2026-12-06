@@ -17,6 +17,8 @@ import {
 } from '../src/content/company'
 import { tijaratFeatureCards, tijaratImageCaption, tijaratProduct, withTijaratProductContent } from '../src/content/tijarat-content'
 import { consultationContent, revisedPageLayout, updatedContactContent, updatedTestimonialHeadings } from '../src/content/figma-revision'
+import { hrPortalProject, productPages, refreshDocument, refreshSettings, type RefreshAssets } from '../src/content/website-refresh'
+import { portfolioMedia, projectPortfolioMedia } from '../src/content/portfolio-media'
 
 // Load the project's environment before evaluating the database configuration.
 nextEnv.loadEnvConfig(process.cwd())
@@ -28,6 +30,7 @@ type ID = string | number
 
 const created: Record<string, number> = {}
 const skipped: Record<string, number> = {}
+const refreshAssets: RefreshAssets = {}
 const refinementMode = process.env.IMADI_REFINE_DESIGN_CONTENT === 'true'
 const applyRefinement = refinementMode && process.argv.includes('--apply')
 const refinementBaselines = new Map<string, RecordData>()
@@ -76,6 +79,7 @@ async function ensureRecord(
   data: RecordData,
   key = 'slug',
 ): Promise<RecordData> {
+  if (!refinementMode) data = { ...data, ...refreshDocument(collection, data, refreshAssets) }
   const existing = await payload.find({
     collection,
     where: { [key]: { equals: data[key] } },
@@ -427,6 +431,31 @@ async function seed() {
       )
       projectGalleries[project.slug] = []
     }
+    const hrGallery: RecordData[] = []
+    const tijaratGallery: RecordData[] = []
+    refreshAssets.screens = { 'nutrilife-mobile.png': projectImages.nutrilife }
+    refreshAssets.tijaratImage = tijaratImage
+    for (const image of portfolioMedia) {
+      const id = await upload(`company/projects/${image.filename}`, image.alt, image.credit, image.caption)
+      refreshAssets.screens[image.filename] = id
+      if (image.project === 'tijarat-hr-portal') {
+        hrGallery.push({ image: id, caption: image.caption })
+        if (image.filename === 'hr-portal-dashboard.webp') refreshAssets.hrDashboard = id
+        if (image.filename === 'hr-portal-company-setup.webp') refreshAssets.hrSetup = id
+      } else if (image.project === 'tijarat') {
+        tijaratGallery.push({ image: id, caption: image.caption })
+        if (image.cover) refreshAssets.tijaratImage = id
+      } else {
+        projectGalleries[image.project].push({ image: id, caption: image.caption })
+        if (image.cover) projectImages[image.project] = id
+      }
+    }
+    refreshAssets.tijaratGallery = tijaratGallery
+    refreshAssets.hrGallery = hrGallery
+    for (const slug of Object.keys(screenshotSources)) {
+      const curated = projectPortfolioMedia(slug)
+      if (curated.length) projectGalleries[slug] = curated.map(item => ({ image: refreshAssets.screens![item.filename], caption: item.caption }))
+    }
   }
   const mobileServiceHero = await optionalFreshAsset('service-hero.png', 'Mobile application interface mockup supplied in the Figma design', projectImages.nutrilife, 'Illustrative service artwork supplied in the Imadi Innovations Figma design.')
 
@@ -649,6 +678,9 @@ async function seed() {
       _status: project.published ? 'published' : 'draft',
       seo: { title: `${project.title} | Imadi Innovations`, description: story?.summary || project.summary },
     })
+  }
+  if (!refinementMode) {
+    projectDocuments['tijarat-hr-portal'] = await ensureRecord('projects', hrPortalProject(refreshAssets, serviceDocuments['custom-web-software'].id, [contactSection(), faqSection(), ctaSection()]))
   }
   const projectIds = ids(projectDocuments)
   const featuredProjectIds = projectIds.slice(0, 3)
@@ -1052,6 +1084,11 @@ async function seed() {
     }
     await ensureRecord('pages', refinedPageData)
   }
+  if (!refinementMode) {
+    for (const page of productPages(refreshAssets, [contactSection(), faqSection(), ctaSection()])) {
+      await ensureRecord('pages', page)
+    }
+  }
 
   const settings = (await payload.findGlobal({
     slug: 'site-settings',
@@ -1064,6 +1101,20 @@ async function seed() {
     throw new Error('Published initial Site Settings are missing. Refinement does not create or replace settings.')
   }
   if (!(settings.companyName && settingsPersisted)) {
+    const freshSettings = {
+      navigation: [
+        { label: 'Case studies', href: '/projects' }, { label: 'Services', href: '/services' },
+        { label: 'Products', href: '/products' }, { label: 'Process', href: '/#process' },
+        { label: 'About', href: '/about' }, { label: 'Insights', href: '/insights' },
+      ],
+      footerNavigation: [
+        { label: 'Services', href: '/services' }, { label: 'Projects', href: '/projects' },
+        { label: 'Products', href: '/products' }, { label: 'About us', href: '/about' },
+        { label: 'Insights', href: '/insights' }, { label: 'Contact', href: '/contact' },
+        { label: 'Privacy', href: '/privacy' },
+      ],
+      footer: { logo: footerLogo, copyright: 'Imadi Innovations. All rights reserved.' },
+    }
     await payload.updateGlobal({
       slug: 'site-settings',
       overrideAccess: true,
@@ -1099,6 +1150,7 @@ async function seed() {
           description: 'Thoughtful design and practical software, built around your business.',
           copyright: 'Imadi Innovations. All rights reserved.',
         },
+        ...(!refinementMode ? refreshSettings(freshSettings) : {}),
       } as any,
     })
     created['site-settings'] = 1

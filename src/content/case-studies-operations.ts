@@ -12,6 +12,7 @@ export const operationsCaseStudies: Record<string, CaseStudyContent> = {
     overview: [
       'DockiShip is a warehouse and fulfillment platform that connects the work around a product, from supplier purchasing and receiving to stock management and customer orders. Company owners, staff and suppliers use views suited to their responsibilities.',
       'TikTok and Temu order integrations sit alongside shipping and tracking tools. Product reports, reorder preparation and selected mobile workflows help teams work with the same operational information across the office and warehouse.',
+      'The accounting workspace adds transaction review, marketplace invoices, payments, purchases and bills. Marketplace invoices record sales periods, charges and covered orders, with a posting preview and payment context before staff complete the permitted actions.',
     ],
     workflowTitle: 'From incoming stock to outgoing orders',
     workflow: [
@@ -51,6 +52,12 @@ export const operationsCaseStudies: Record<string, CaseStudyContent> = {
         ],
       },
       {
+        title: 'Marketplace figures with a review path',
+        paragraphs: [
+          'The financial workspace separates transaction review from marketplace invoice preparation. An invoice can bring together the statement reference, sales periods, gross sales, net receivable, fees and covered orders. Posting previews and applied-payment totals help staff inspect the figures before completing the relevant accounting action.',
+        ],
+      },
+      {
         title: 'Appropriate tools for each team',
         paragraphs: [
           'Owners, permissioned staff and supplier users have distinct entry points and responsibilities. Selected mobile tools let authorized users review orders, perform supported fulfillment updates and count or approve stock, using the same company and permission context as the web application.',
@@ -74,6 +81,7 @@ export const operationsCaseStudies: Record<string, CaseStudyContent> = {
     overview: [
       'eClinicAssist brings practices, facilities, providers and their supporting information into a shared administrative workspace. Teams can move from organization and provider records to onboarding, credentialing and operational follow-up with the relevant context in view.',
       'Guided intake supports document collection and review before information is applied to live records. Credentialing, collection and authorization workspaces provide their own tasks, logs, assignments and reporting, with role permissions and limited collaboration flows controlling participation.',
+      'Scheduling gives the organization a weekly view of provider and staff shifts. Shift setup keeps the location, person, room, dates and times together, alongside the wider directory and access rules.',
     ],
     workflowTitle: 'From invitation to reviewed records',
     workflow: [
@@ -110,6 +118,12 @@ export const operationsCaseStudies: Record<string, CaseStudyContent> = {
         title: 'A deliberate review boundary',
         paragraphs: [
           'Intake separates information gathering from finalization. Submitters have focused completion and correction flows, while internal reviewers can inspect items, request missing information and apply approved changes. Progress, reminders and provider completion requests help the team keep the submission moving.',
+        ],
+      },
+      {
+        title: 'Scheduling alongside the directory',
+        paragraphs: [
+          'A weekly schedule and shift editor support provider and staff planning. The editor collects the facility, role, assigned person, room or location, dates and times as one shift record. This adds a day-to-day planning surface beside the directory, intake and follow-up workspaces.',
         ],
       },
       {

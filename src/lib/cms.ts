@@ -55,7 +55,14 @@ export const getSiteContext = cache(async () => {
       getDocuments('shared-sections'),
       requestContext(),
     ])
-  return { settings, services, projects, posts, faqs, testimonials, sharedSections, formPreview: request.draft }
+  // Owned products have their own section and pages; this collection feeds
+  // the general client-work lists and related project recommendations.
+  const clientProjects = projects.filter((project) =>
+    !(project.categories || []).some((category: Document) =>
+      ['Our Products', 'Our Own Products'].includes(category.label),
+    ),
+  )
+  return { settings, services, projects: clientProjects, posts, faqs, testimonials, sharedSections, formPreview: request.draft }
 })
 
 export const getDocument = cache(

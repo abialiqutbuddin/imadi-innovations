@@ -4,6 +4,7 @@ import { Blocks, FormattedText } from '@/components/Blocks'
 import { Eyebrow, Heading } from '@/components/ui'
 import { pageMetadata } from '@/components/PageView'
 import { populated, type Document } from '@/lib/content'
+import { DocumentStructuredData } from '@/components/StructuredData'
 type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props) {
   return pageMetadata('services', (await params).slug)
@@ -75,6 +76,7 @@ export default async function ServicePage({ params }: Props) {
   ]
   return (
     <div className="service-page">
+      <DocumentStructuredData collection="services" document={service} />
       <Blocks blocks={blocks} context={serviceContext} formOwner={{ collection: 'services', id: service.id }} />
       {!service.benefits?.length && service.content ? (
         <section className="section">
@@ -87,14 +89,14 @@ export default async function ServicePage({ params }: Props) {
             <div className="benefit-grid">
               <div className="service-benefits__intro">
                 <Eyebrow>{service.eyebrow}</Eyebrow>
-                <Heading title={context.settings.labels?.serviceBenefitsHeading || 'Built around your business'} />
-                <FormattedText data={service.content} />
+                <Heading title="What we build." highlight="Why it matters." />
+                {service.content ? <FormattedText data={service.content} /> : null}
               </div>
               {service.benefits.map((b: Document, index: number) => (
                 <article className="service-benefit-card" key={b.id || b.title}>
                   <span className="benefit-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <h3>{b.title}</h3>
-                  {b.description ? <p>{b.description}</p> : null}
+                  <div><h3>{b.title}</h3>
+                  {b.description ? <p>{b.description}</p> : null}</div>
                 </article>
               ))}
             </div>

@@ -1,0 +1,403 @@
+{
+  "company": {
+    "tagline": "Custom business software. Connected operations.",
+    "description": "Imadi Innovations develops custom business software for the way your company works. We bring design, web, mobile and desktop development, and system integration together to connect people, information and everyday operations.",
+    "introduction": "Imadi Innovations is a software development company based in Karachi, Pakistan. We build custom business software that brings the people, information and processes behind an operation together.",
+    "servicesParagraph": "We design and develop web, mobile and desktop applications around the way a business operates. Our work ranges from warehouse and marketplace platforms to healthcare administration and event coordination, connecting the people, information and decisions behind each service.",
+    "productsParagraph": "We also develop and sell Tijarat and Tijarat HR Portal. These products bring our experience in business software to retail, wholesale and HR teams, with connected tools for billing, stock, employee administration, attendance and payroll.",
+    "aboutParagraphs": [
+      "Every business has its own way of serving customers, managing people and getting work done. When information is spread across spreadsheets, messages and separate applications, even routine tasks become harder to follow. Imadi Innovations builds software that brings those activities into a clearer working environment.",
+      "Based in Karachi, we combine interface design, software engineering and system integration across web, mobile and desktop. Our portfolio includes logistics, healthcare administration, people management and event coordination. We work with businesses to develop new applications, improve existing platforms and connect the systems they rely on."
+    ],
+    "deliveryParagraph": "We combine business understanding, interface design and engineering throughout development. From the first requirements to working releases and rollout, we help your team turn an operational challenge or application idea into software they can put to work."
+  },
+  "heroes": {
+    "home": {
+      "eyebrow": "CUSTOM BUSINESS SOFTWARE",
+      "title": "Bring your business",
+      "highlight": "together.",
+      "description": "We build custom business software for the way your company works. From web platforms and mobile apps to desktop systems and integrations, we connect people, processes and information through software designed around your operation."
+    },
+    "about": {
+      "eyebrow": "ABOUT IMADI INNOVATIONS",
+      "title": "Software expertise.",
+      "highlight": "Business understanding.",
+      "description": "We are a Karachi-based software development company with experience across logistics, healthcare administration, HR and events. We bring business understanding, design and engineering together to develop custom applications and connect the systems our clients rely on."
+    },
+    "services": {
+      "eyebrow": "SOFTWARE DEVELOPMENT SERVICES",
+      "title": "From business need",
+      "highlight": "to working software.",
+      "description": "Launch a new application, improve an existing platform or connect the tools your business relies on. We bring requirements, design, engineering and integration into one development process, with a clear path from the first conversation to rollout."
+    },
+    "projects": {
+      "eyebrow": "OUR WORK",
+      "title": "The work behind",
+      "highlight": "the software.",
+      "description": "See how we apply design and engineering to different business challenges. Explore warehouse operations, healthcare administration, HR, events and automation through the applications we have built and the workflows they support."
+    },
+    "insights": {
+      "eyebrow": "IDEAS & PERSPECTIVES",
+      "title": "Better decisions",
+      "highlight": "before the build.",
+      "description": "Good software starts with understanding the work. Our articles explore how to define a useful first release, move beyond disconnected spreadsheets and introduce AI where it can support a real business task."
+    },
+    "tijarat": {
+      "eyebrow": "TIJARAT · RETAIL & WHOLESALE SOFTWARE",
+      "title": "Every sale.",
+      "highlight": "A clearer picture.",
+      "description": "Give your sales counter and back office the same view of your business. Tijarat connects billing, inventory, purchases and balances, so a sale stays linked to the stock and payments behind it. Desktop billing continues locally when connectivity is interrupted."
+    },
+    "products": {
+      "eyebrow": "PRODUCTS BY IMADI INNOVATIONS",
+      "title": "Our own",
+      "highlight": "products.",
+      "description": "Alongside our custom software services, we develop and sell business products of our own. Explore the products below and see how their existing workflows could support your team."
+    },
+    "hr-portal": {
+      "eyebrow": "TIJARAT HR PORTAL · PEOPLE MANAGEMENT",
+      "title": "Your people.",
+      "highlight": "A connected workplace.",
+      "description": "Give HR teams, managers and employees a shared place to manage the working day. Tijarat HR Portal brings employee records, attendance, leave and payroll together, with access and approvals that follow each person's responsibilities."
+    }
+  },
+  "services": {
+    "mobile-applications": {
+      "title": "Mobile Apps",
+      "highlight": "Made for your users.",
+      "summary": "Put your services in people's hands. We build Android and iOS applications that help customers and employees complete everyday tasks, wherever they work.",
+      "description": "A useful mobile app starts with what someone needs to do on a phone. We design clear journeys for customers, staff and field teams, then connect them to the information and services behind your business. From forms and bookings to assigned tasks and notifications, the experience follows the user from the first screen to a completed action.",
+      "heroProof": [
+        "Customer and employee journeys across Android and iOS.",
+        "Connected to the accounts, records and services your business uses."
+      ],
+      "benefits": [
+        [
+          "Start with the user",
+          "Make the most important tasks easy to find and complete. We shape navigation, forms and interactions around how customers or employees actually use the app."
+        ],
+        [
+          "Build across devices",
+          "Bring a consistent experience to Android and iOS, with attention to screen sizes, device capabilities and the requirements of each release."
+        ],
+        [
+          "Connect the business",
+          "Link the app to your existing accounts, data and services, so mobile activity becomes part of the same business process."
+        ],
+        [
+          "Plan for real conditions",
+          "Consider notifications, camera uploads and offline needs early, so the application suits people working beyond a reliable office connection."
+        ]
+      ],
+      "features": [
+        [
+          "Event coordination that travels with the team",
+          "PMO Karachi brings assigned tasks, event conversations and updates to mobile users. Team members can follow their responsibilities away from a desk while coordinators work from the same event information on the web."
+        ],
+        [
+          "A mobile experience built around a purpose",
+          "Nutrilife focuses on nutrition, health goals and everyday habits. It illustrates how a focused mobile application can make information accessible through an experience designed for regular use."
+        ]
+      ],
+      "profileDescription": "Give customers and employees a practical way to use your services on the move. We design Android and iOS applications around focused journeys, connected business information and the conditions in which people use them.",
+      "seoDescription": "Android and iOS app development for customers, employees and field teams. Imadi Innovations builds mobile apps connected to your business systems."
+    },
+    "custom-web-software": {
+      "title": "Web Software",
+      "highlight": "Connected operations.",
+      "summary": "Bring teams and information into a shared workspace. We develop portals, CRMs and business platforms that make work easier to manage and follow.",
+      "description": "When a process outgrows spreadsheets and disconnected tools, a custom web application can bring the work together. We build platforms that connect records, responsibilities and decisions, with interfaces for the people who use them. Our experience includes warehouse operations, healthcare administration and employee management, where the value comes from making a complete process easier to run.",
+      "heroProof": [
+        "Portals and business platforms shaped around your operation.",
+        "Shared information, clear responsibilities and connected tools."
+      ],
+      "benefits": [
+        [
+          "One view of the work",
+          "Keep related customers, orders, documents and activity together, so teams can find the information they need without piecing it together across separate tools."
+        ],
+        [
+          "Clear responsibilities",
+          "Give staff, managers and external users appropriate access to their work, with approval steps that reflect how decisions move through the business."
+        ],
+        [
+          "Useful connections",
+          "Bring existing information into the platform through imports and integrations, and create reports that help your team understand progress and activity."
+        ],
+        [
+          "Room to evolve",
+          "Build around a coherent first release, then extend the platform as the business learns from use and its requirements develop."
+        ]
+      ],
+      "features": [
+        [
+          "Connecting the warehouse to the order",
+          "DockiShip brings purchasing, inventory and marketplace fulfillment into one operational platform. Teams can follow how supplier receipts, available stock and customer orders affect each other as work moves through the warehouse."
+        ],
+        [
+          "Keeping healthcare administration moving",
+          "eClinicAssist connects practices, providers, intake and credentialing in a shared workspace. Administrative teams can follow documents, responsibilities and outstanding work with the relevant organization and provider information in view."
+        ]
+      ],
+      "profileDescription": "Bring teams, information and responsibilities into a shared business platform. We develop portals, CRMs and operational systems that connect everyday work, from warehouse purchasing and fulfillment to healthcare administration and employee management.",
+      "seoDescription": "Custom portals, CRMs and business platforms by Imadi Innovations. Connect teams, records and workflows through software built for your operation."
+    },
+    "desktop-systems": {
+      "title": "Desktop Apps",
+      "highlight": "Ready for daily work.",
+      "summary": "Keep essential tasks close to the people doing them. We build desktop software for billing, inventory and office operations, with attention to local devices and connectivity.",
+      "description": "At a sales counter or an operational desk, software has to fit the working environment. We develop desktop applications with clear screens, practical printing and connections to the devices your team uses. Where work must continue without a reliable internet connection, local storage and synchronization become part of the design from the start.",
+      "heroProof": [
+        "Practical workflows for counters, offices and operational teams.",
+        "Printing, local devices and connectivity considered from the start."
+      ],
+      "benefits": [
+        [
+          "Focus on daily tasks",
+          "Make frequently repeated actions easier to complete, whether the team is creating an invoice, checking a balance or recording a stock movement."
+        ],
+        [
+          "Work with your setup",
+          "Design around the agreed printers, scanners, document formats and operating systems, so the software fits the environment in which it will be used."
+        ],
+        [
+          "Keep work moving",
+          "Identify the tasks that need to continue locally and design how their records reconnect with the wider system when connectivity returns."
+        ],
+        [
+          "Support the working life",
+          "Include installation, access, updates, backup and recovery in the delivery plan, giving the business a practical path beyond the first release."
+        ]
+      ],
+      "features": [
+        [
+          "Software for the sales counter",
+          "Connect billing with stock, payments and customer information through an application designed around your operation. We consider the speed of everyday tasks, document printing and the devices your team uses as part of the experience."
+        ],
+        [
+          "The information behind the transaction",
+          "Sales, purchases, stock and balances tell different parts of the same business story. We build views and reports that help owners and staff understand those relationships and move from a transaction to the information around it."
+        ]
+      ],
+      "profileDescription": "Build dependable tools for the counter, office or operational desk. We develop desktop software around daily tasks, local devices and printing, with offline working and synchronization where the business requires them.",
+      "seoDescription": "Desktop software for billing, inventory and office operations. Imadi Innovations plans around local devices, printing and connectivity."
+    },
+    "saas-products": {
+      "title": "SaaS Development",
+      "highlight": "From idea to product.",
+      "summary": "Turn a business idea into software people can use. We help define, design and develop SaaS platforms, from the core customer journey to product administration.",
+      "description": "A useful product needs a clear audience, a focused first release and an experience that makes sense from sign-up to everyday use. We bring product design and engineering together to develop the application, customer accounts and administration behind it, helping clients turn an idea into software they can offer to their customers.",
+      "heroProof": [
+        "A focused first release built around a customer need.",
+        "Product design, application development and administration together."
+      ],
+      "benefits": [
+        [
+          "Find the core value",
+          "Define the audience and the task the product should help them complete, then build a first release around that useful, complete experience."
+        ],
+        [
+          "Design the whole journey",
+          "Consider how customers join, set up their account and use the service, alongside the administrative tools needed to operate the product."
+        ],
+        [
+          "Connect the essentials",
+          "Plan the payment, messaging and other service integrations required by the business model, using the providers appropriate to the product."
+        ],
+        [
+          "Develop beyond launch",
+          "Prepare for onboarding, support and later improvements, so the product can develop through feedback from the people who use it."
+        ]
+      ],
+      "features": [
+        [
+          "Build around the customer journey",
+          "Define the task your customer needs to complete and the experience around it, from joining the service to using its main feature. We help shape a focused release that makes the core product useful from the start."
+        ],
+        [
+          "Plan the work behind the product",
+          "Customer accounts, access, setup and administration all support the main experience. We plan those operational tools alongside the application so your team has a practical way to manage the service after launch."
+        ]
+      ],
+      "profileDescription": "Turn a focused business idea into a usable software product. We combine product planning, experience design and engineering, considering customer onboarding, everyday use and administration alongside the features that make the product valuable.",
+      "seoDescription": "Turn a software idea into a focused first release with Imadi Innovations. Product planning, design and development for SaaS applications."
+    },
+    "ai-integrations": {
+      "title": "AI & Integrations",
+      "highlight": "Part of the workflow.",
+      "summary": "Put automation to work where it can help. We connect applications, documents and business information to reduce repeated entry and support tasks that need review.",
+      "description": "The value of AI comes from the business task it supports. We connect document extraction, search, summaries and structured responses to the applications people already use. Alongside AI, we develop the APIs and messaging integrations that move information between systems, with appropriate access, validation and review around the work.",
+      "heroProof": [
+        "Connect AI and automation to a defined business task.",
+        "Bring existing applications and information into the same workflow."
+      ],
+      "benefits": [
+        [
+          "Make information usable",
+          "Extract relevant details from messages or documents into a structured starting point, giving the team information they can inspect and work with."
+        ],
+        [
+          "Find the right context",
+          "Connect search and summaries to the approved business information relevant to the request, so assistance is useful within its actual setting."
+        ],
+        [
+          "Join up your systems",
+          "Use APIs, imports and messaging connections to move information between applications and keep automated activity attached to the business process."
+        ],
+        [
+          "Keep people involved",
+          "Design clear review steps for work that needs a decision, with access and activity records appropriate to the information being handled."
+        ]
+      ],
+      "features": [
+        [
+          "From a catering enquiry to an order",
+          "Restro turns details from unstructured messages into an order for administrative review. Customer information, menu items, dates and payments then sit within the same catering workflow, connecting the enquiry to daily operations."
+        ],
+        [
+          "Shared services behind connected applications",
+          "Our messaging and AI workers provide reusable integration capabilities across applications. They support sending and receiving messages, processing defined requests and returning results, while the connected application retains its business rules."
+        ]
+      ],
+      "profileDescription": "Connect your applications and put AI to work on defined business tasks. We build integrations for messaging, document extraction and structured assistance, helping information move into the workflow with validation and review where needed.",
+      "seoDescription": "Connect business systems with AI, APIs and automation. Imadi Innovations develops document extraction, messaging and structured assistance."
+    }
+  },
+  "projects": {
+    "dockiship": {
+      "summary": "Bringing warehouse stock, purchasing and marketplace fulfillment into one operation. DockiShip helps teams follow a product from supplier receipt to customer dispatch.",
+      "challenge": "Warehouse decisions depend on information from purchasing, stock and customer orders. Teams need to know what has arrived, what is available and what is ready to ship, while handling returns, costs and marketplace requirements within the same operation.",
+      "solution": "We developed a connected platform for inventory, supplier purchases, warehouse activity and marketplace orders. Receiving, fulfillment and returns share the relevant product information, while financial workspaces bring transactions, marketplace invoices and payments into view.",
+      "overview": [
+        "DockiShip connects the movement of goods with the work required to buy, store and sell them. It gives warehouse and office teams a shared place to manage products, supplier purchasing, stock and order fulfillment.",
+        "Marketplace connections, shipping tools and mobile workflows extend that operational view. Teams can follow an order alongside the stock, labels, tracking and financial information needed to complete it."
+      ],
+      "profileNeed": "Warehouse teams need purchasing, available stock and marketplace orders to reflect the same operation as goods move from receipt to dispatch.",
+      "profileSolution": "We built linked inventory, purchasing and fulfillment workspaces, with marketplace connections, mobile tools and financial review. Teams can follow product availability, order progress and the transactions around them.",
+      "seoDescription": "How Imadi Innovations built DockiShip to connect warehouse inventory, supplier purchasing, marketplace orders and fulfillment in one platform."
+    },
+    "eclinicassist": {
+      "summary": "A shared workspace for the administration behind healthcare services. eClinicAssist connects practice and provider information with onboarding, credentialing and ongoing follow-up.",
+      "challenge": "Healthcare administration brings together practices, facilities, providers and time-sensitive documents. Teams need to collect complete information, understand its status and keep outstanding work visible as responsibilities move between people.",
+      "solution": "We developed a platform that connects a shared directory with guided intake, document review, credentialing and revenue-cycle follow-up. Dedicated workspaces and appropriate access help internal staff and invited participants contribute to the same administrative process.",
+      "overview": [
+        "eClinicAssist brings the people, organizations and documents behind healthcare administration into a connected platform. Teams can move from a practice or provider record to the onboarding, credentialing and follow-up work associated with it.",
+        "Guided information collection and correction flows support outside participants, while internal teams review submissions and continue their work in dedicated queues. Scheduling adds a shared view of provider and staff shifts alongside those records."
+      ],
+      "profileNeed": "Administrative teams need complete provider information and a clear view of documents, credentialing and follow-up across practices and facilities.",
+      "profileSolution": "We connected a shared directory with guided intake, document review, credentialing and scheduling. Staff and invited participants have focused tools for contributing information and progressing the work.",
+      "seoDescription": "Explore eClinicAssist, a healthcare administration platform connecting provider records, intake, credentialing and follow-up. Built by Imadi Innovations."
+    },
+    "lynchr": {
+      "summary": "Connecting the employee lifecycle from personal records to monthly pay. LyncHR brings attendance, leave, loans and payroll into a shared administrative workspace.",
+      "challenge": "Employee administration depends on information moving between profiles, working time, requests and pay. Separate records make it harder to follow an employee's situation, while staff, managers and HR teams need different views of the same work.",
+      "solution": "We brought employee records, attendance, leave, loans and payroll into one application. Employee access, manager review and administrative tools connect the daily requests and decisions that feed into people management and monthly pay.",
+      "overview": [
+        "LyncHR gives HR teams a connected view of the employee lifecycle. Profiles bring together personal and official information, documents and assignments, with related attendance, request and payroll activity available through the same application.",
+        "Employees, managers and administrators use views suited to their responsibilities. Attendance considers shifts and leave, requests follow configured approval paths, and payroll tools support salary review, reporting and final settlements."
+      ],
+      "profileNeed": "HR teams need employee information, working time and requests to remain connected as they prepare payroll and manage everyday administration.",
+      "profileSolution": "We brought profiles, attendance, leave, loans and payroll into one application. Employee self-service, manager approvals and salary tools give each team a practical view of its responsibilities.",
+      "seoDescription": "Explore LyncHR, an HR platform by Imadi Innovations connecting employee records, attendance, leave, loans and payroll in one workspace."
+    },
+    "pmo-karachi": {
+      "summary": "Helping event teams turn plans into coordinated action. PMO Karachi connects people, tasks and conversations through a shared web and mobile workspace.",
+      "challenge": "Event delivery depends on many teams working toward the same dates. Coordinators need to see ownership and progress across departments, while team members need timely access to their tasks and the conversations around them.",
+      "solution": "We built an event operations platform with departmental and zonal structures, task ownership, team conversations and reporting. Web and mobile interfaces let coordinators and team members follow the same event as work progresses.",
+      "overview": [
+        "PMO Karachi brings event planning and daily coordination into one workspace. Teams organize the event, assign tasks and follow progress with the information and conversations needed to carry out the work.",
+        "A mobile application keeps team members connected away from a desk. Coordinators can review responsibilities and progress across departments or zones, while documents, meeting notes and reporting support the wider delivery process."
+      ],
+      "profileNeed": "Event coordinators need visibility across departments, while team members need clear responsibilities and updates wherever the work is happening.",
+      "profileSolution": "We developed connected web and mobile workspaces for event structure, task ownership and team communication. Dashboards and reporting bring progress into view across departments and zones.",
+      "seoDescription": "How Imadi Innovations built PMO Karachi to connect event teams, tasks, conversations and reporting across web and mobile."
+    },
+    "magnet-cargo": {
+      "summary": "Connecting the customer booking to the delivery update. Magnet Cargo gives customers, operations staff and drivers practical tools around the same shipment.",
+      "challenge": "Shipment details must move accurately from a customer enquiry to the operations team and driver. Pickup schedules, delivery updates and collected amounts need to remain attached to the booking throughout that process.",
+      "solution": "We developed a web application with guided shipment booking, city-specific pickup validation and an administrative overview. Drivers can add delivery updates to the relevant booking, keeping operations informed as each shipment progresses.",
+      "overview": [
+        "Magnet Cargo connects public shipment bookings with the work of the operations team and drivers. A guided form collects sender, receiver and cargo information, with pickup-day rules checked before a booking is saved.",
+        "Administrators can follow bookings and delivery activity in one place. Drivers review shipment information and record delivery details, maintaining a shared view of the booking's current status."
+      ],
+      "profileDescription": "A logistics application connecting customer bookings, pickup schedules and driver updates through the same shipment record.",
+      "seoDescription": "Explore Magnet Cargo, a logistics application by Imadi Innovations connecting customer shipment bookings, operations and driver delivery updates."
+    },
+    "restro": {
+      "summary": "Turning catering conversations into organized orders. Restro connects enquiry details, menu information, scheduling and payment follow-up in an administrative workflow.",
+      "challenge": "Catering enquiries arrive as conversations, while daily planning needs clear dates, menu items, customer details and payments. The team needs a reliable way to turn an incoming request into an order it can review and schedule.",
+      "solution": "We built an application that extracts order details from messages for administrative review, then connects them with customer, menu and payment information. Google Calendar integration supports scheduling alongside the order workflow.",
+      "overview": [
+        "Restro brings structure to the work behind catering orders. Details from incoming messages become a starting point for the administrative team to review, complete and organize.",
+        "Customer information, menu items, dates and payment status stay connected to the order, with calendar integration supporting the planning that follows."
+      ],
+      "profileDescription": "Catering software turns incoming messages into reviewable orders, with customer, menu, calendar and payment information together.",
+      "seoDescription": "Explore Restro, catering software by Imadi Innovations turning messages into reviewed orders with customer, calendar and payment information."
+    },
+    "one-window-system": {
+      "summary": "A connected web and mobile solution for education management, giving users access to administrative workflows across the devices they use.",
+      "challenge": "Education management needs information to remain accessible across administrative tasks and devices. The experience must support the different ways users reach and work with the system.",
+      "solution": "We developed connected web and mobile interfaces backed by a shared application, supporting the education management workflows in the project scope.",
+      "overview": [
+        "One Window System is a custom education management solution with web and mobile access. Its connected interfaces bring the same application into different working contexts."
+      ],
+      "profileDescription": "A web and mobile solution bringing education management workflows to the different devices its users work with.",
+      "seoDescription": "Explore One Window System, a custom web and mobile education management solution developed by Imadi Innovations."
+    },
+    "nutrilife": {
+      "summary": "A focused mobile experience for nutrition and wellbeing. Nutrilife brings health goals and everyday habits into an application designed for regular use.",
+      "challenge": "Nutrition information and health goals need to be accessible in everyday life. A mobile experience must make those activities easy to return to and follow over time.",
+      "solution": "We developed a mobile application focused on nutrition tracking, health goals and wellness habits, bringing those activities into a dedicated user experience.",
+      "overview": [
+        "Nutrilife is a mobile application focused on nutrition and everyday wellbeing. It brings health goals and wellness habits into an experience designed around regular mobile use."
+      ],
+      "profileDescription": "A mobile application bringing nutrition, health goals and everyday wellness tracking into a focused user experience.",
+      "seoDescription": "Explore Nutrilife, a mobile nutrition and wellbeing application developed by Imadi Innovations around health goals and everyday wellness habits."
+    },
+    "whatsapp-worker": {
+      "summary": "A shared messaging service that connects business applications to customers and teams, with queued delivery, incoming replies and delivery updates.",
+      "challenge": "Several applications may need to send messages and receive replies. Rebuilding those connections in every system adds complexity and makes delivery, sender ownership and follow-up harder to manage consistently.",
+      "solution": "We developed a reusable messaging service with application APIs, delivery queues and reply routing. Connected applications retain their own business rules while using a shared service to handle the messaging connection.",
+      "overview": [
+        "WhatsApp Worker provides a reusable messaging connection for business applications. It handles sender sessions, queued messages, delivery updates and incoming replies, allowing each application to focus on its own workflow.",
+        "Application references keep messages and responses connected to the right system. Operational tools provide visibility into connected numbers and delivery queues, with recovery controls around interrupted connections."
+      ],
+      "profileDescription": "A reusable messaging service for business applications. Queued delivery, reply routing and delivery updates connect customer conversations to the system responsible for the work.",
+      "seoDescription": "Explore WhatsApp Worker, a reusable messaging service by Imadi Innovations connecting applications with queued delivery, replies and status updates."
+    },
+    "codex-worker": {
+      "summary": "A shared AI service that helps applications request defined tasks, provide relevant business context and receive structured results they can use.",
+      "challenge": "AI becomes harder to manage when each application uses different instructions, context and output formats. Teams need a consistent way to request assistance and understand the work behind a result.",
+      "solution": "We built a configurable AI execution service with defined capabilities, scoped application information and structured responses. Execution records let teams follow progress and usage, while connected applications decide how results enter their workflow.",
+      "overview": [
+        "Codex Worker gives applications a shared way to use configured AI capabilities. Each request brings together defined instructions, relevant information and an expected response format.",
+        "The service records progress, results and usage for review. It supports structured outputs and continuing conversations, while separate approval stages govern workflows that involve code changes."
+      ],
+      "profileDescription": "A shared service for defined AI tasks, using relevant application information and structured responses. Teams can follow progress and review the results before using them in a workflow.",
+      "seoDescription": "Explore Codex Worker, a shared AI execution service by Imadi Innovations with defined tasks, application context and structured results."
+    },
+    "attendance-system": {
+      "summary": "Connecting attendance records with the people who need to follow up. The system brings imports, WhatsApp conversations and coordinator review into one workflow.",
+      "challenge": "Attendance data alone does not resolve a missed or disputed entry. Coordinators need to connect the source record with the person involved, follow-up conversations and a clear review decision.",
+      "solution": "We built an attendance workflow that imports records, supports WhatsApp follow-up and gives coordinators tools to review responses and corrections within the relevant event context.",
+      "overview": [
+        "Attendance System connects imported attendance information with the follow-up work around it. Coordinators can review records and use shared conversations to understand entries that need attention.",
+        "Responses and corrections stay within a review process, helping the team maintain the relationship between the source information, the conversation and the final decision."
+      ],
+      "profileDescription": "An attendance workflow connecting spreadsheet imports, WhatsApp follow-up and coordinator review. Teams can investigate missing entries and review corrections alongside the relevant conversations.",
+      "seoDescription": "Explore Attendance System by Imadi Innovations, connecting attendance imports, WhatsApp follow-up and coordinator review in one workflow."
+    },
+    "tijarat-hr-portal": {
+      "summary": "Our people-management product brings employee administration, working time and payroll together, giving HR teams, managers and employees a shared company workspace.",
+      "challenge": "People administration involves repeated handoffs between employees, managers and HR. Profiles, attendance, requests and monthly pay need to stay connected, while each person needs access suited to their responsibilities.",
+      "solution": "We developed Tijarat HR Portal with guided company setup, employee profiles, time and request workflows, and payroll administration. Configurable access and approvals support participation across the organization, from employee self-service to HR review.",
+      "overview": [
+        "Tijarat HR Portal is developed and sold by Imadi Innovations. It connects employee information, attendance, leave, loans and payroll in one company workspace, helping different teams work from the same people information.",
+        "Guided setup brings company details, policies, locations and user access into the product. Employees can manage relevant personal tasks while managers and HR teams work through the reviews and administration assigned to them."
+      ],
+      "profileNeed": "People administration needs a shared employee record, with working time, requests and pay connected across employees, managers and HR.",
+      "profileSolution": "Our HR product brings company setup, employee profiles, attendance, leave and payroll into one workspace, with configurable access and approvals supporting the people responsible for each activity.",
+      "seoDescription": "Explore Tijarat HR Portal, Imadi Innovations people-management software connecting company setup, employee records, attendance and payroll."
+    }
+  }
+}

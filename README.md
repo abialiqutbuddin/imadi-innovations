@@ -10,9 +10,11 @@ This source is a working application, not a static HTML export. Run it on a Node
 
 ## Local preview
 
+Latest design review: [whole-site Figma review](docs/figma-full-site-review-20261206.md). Browser before/after captures are kept locally under `output/website-review-complete-20261206/`; production release and content publication follow [DEPLOYMENT.md](DEPLOYMENT.md).
+
 Use Node.js 22 or newer and npm. Work from this directory.
 
-If a prepared `.env` already exists, keep it: it points at the isolated `imadi_website_codex` development database used for the local preview. Do not point the seed command at a business application's database.
+If a prepared `.env` already exists, keep it and check its database target before running data commands. The December 2026 content review uses an isolated SQLite database under `.work/`; see [the local review handoff](docs/website-refresh-20261205.md). Do not point the seed command at a business application's database.
 
 For a fresh checkout:
 
@@ -58,6 +60,8 @@ The optional SQLite adapter is for isolated local experimentation: clear `DATABA
 | `npm run start` | Run a built application on port 3100 |
 | `npm run generate:types` | Regenerate Payload types after schema changes |
 | `npm run generate:importmap` | Regenerate the admin component map |
+| `npm run content:refresh` | Prepare a before/after plan for the reviewed website copy and screenshots |
+| `npm run content:refresh -- --apply` | Apply the reviewed content to the local preview CMS |
 | `npm run payload -- migrate:status` | Inspect migration status |
 
 The seed populates the initial site content. It is additive: existing records and saved editorial changes are preserved on reruns, while missing starter records may be added. Use it for a new, dedicated environment, not as a replacement for CMS editing or an automatic deployment step. Back up content before any deliberate reseed.
@@ -82,7 +86,7 @@ Open **Projects** and add its title, summary, cover, categories, related service
 
 Use **Featured** and **Sort order** for automatic selections, or select the project explicitly inside a page's **Selected projects** section. The slug controls its `/projects/your-slug` address; changing a published slug needs a redirect implemented by a developer.
 
-The starter portfolio includes eleven entries. DockiShip, eClinicAssist, LyncHR, PMO Karachi, Magnet Cargo, WhatsApp Worker, Codex Worker and Attendance System have fuller source-based stories and operational workflows. Restro, One Window and Nutrilife retain shorter public descriptions. The three new entries use labelled screenshot placeholders: replace their **Cover image**, then add screenshots under **Gallery** when ready. See [CASE-STUDY-SOURCES.md](CASE-STUDY-SOURCES.md) for the source map and editing handoff.
+The starter portfolio includes twelve entries, including the owned Tijarat HR Portal product. DockiShip, eClinicAssist, LyncHR, PMO Karachi, Magnet Cargo, WhatsApp Worker, Codex Worker and Attendance System have fuller source-based stories and operational workflows. Restro, One Window and Nutrilife retain shorter public descriptions. The December review adds 29 demonstration screenshots across projects and product pages. WhatsApp Worker, Codex Worker and Attendance System retain labelled screenshot placeholders: replace their **Cover image**, then add screenshots under **Gallery** when ready. See [CASE-STUDY-SOURCES.md](CASE-STUDY-SOURCES.md) for the earlier source map and [the website review handoff](docs/website-refresh-20261205.md) for the screenshots. The company profile is now a 16-slide, 16:9 PDF; [the content strategy and reference review](docs/content-strategy-20261206.md) document the revised website and profile messaging, public references and shared content source.
 
 ### Update services, articles, and FAQs
 

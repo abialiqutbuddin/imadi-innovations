@@ -2,14 +2,31 @@ import { operationsCaseStudies } from './case-studies-operations'
 import { coordinationCaseStudies } from './case-studies-coordination'
 import { automationCaseStudies } from './case-studies-automation'
 import { attendanceCaseStudies } from './case-studies-attendance'
+import { ownedProductCaseStudies } from './case-studies-owned-products'
 import type { CaseStudyContent } from './case-study-types'
+import brandCopy from './brand-copy.json'
 
-export const projectCaseStudies: Record<string, CaseStudyContent> = {
+const researchedCaseStudies: Record<string, CaseStudyContent> = {
   ...operationsCaseStudies,
   ...coordinationCaseStudies,
   ...automationCaseStudies,
   ...attendanceCaseStudies,
+  ...ownedProductCaseStudies,
 }
+
+/** Buyer-facing introductions retain the researched workflow and implementation details. */
+export const projectCaseStudies: Record<string, CaseStudyContent> = Object.fromEntries(
+  Object.entries(researchedCaseStudies).map(([slug, story]) => {
+    const copy = (brandCopy.projects as Record<string, any>)[slug]
+    return [slug, copy ? {
+      ...story,
+      summary: copy.summary,
+      challenge: copy.challenge,
+      solution: copy.solution,
+      overview: copy.overview,
+    } : story]
+  }),
+)
 
 export const additionalProjects = [
   { title: 'WhatsApp Worker', slug: 'whatsapp-worker', client: 'Imadi Innovations', industry: 'Business communications', category: 'Automation & AI', serviceSlugs: ['custom-web-software'], placeholder: 'whatsapp-worker-placeholder.png' },

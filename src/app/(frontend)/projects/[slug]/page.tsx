@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 import { notFound } from 'next/navigation'
 import { getDocument, getSiteContext } from '@/lib/cms'
 import { Blocks, FormattedText } from '@/components/Blocks'
-import { Eyebrow, Heading, Picture } from '@/components/ui'
+import { Heading, Picture } from '@/components/ui'
 import { pageMetadata } from '@/components/PageView'
-import { safeHref, type Document } from '@/lib/content'
+import { mediaURL, safeHref, type Document } from '@/lib/content'
+import { DocumentStructuredData } from '@/components/StructuredData'
 type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props) {
   return pageMetadata('projects', (await params).slug)
@@ -14,6 +16,8 @@ export default async function CaseStudy({ params }: Props) {
   const [project, context] = await Promise.all([getDocument('projects', slug), getSiteContext()])
   if (!project) notFound()
   const labels = context.settings.labels || {}
+  const cover = project.coverImage as Document | undefined
+  const coverRatio = cover && cover.width > 0 && cover.height > 0 ? cover.width / cover.height : 1.6
   const testimonial =
     project.testimonial &&
     typeof project.testimonial === 'object' &&
@@ -22,8 +26,15 @@ export default async function CaseStudy({ params }: Props) {
     project.testimonial.name
       ? project.testimonial
       : null
+  const workflow = (project.sections || []).filter((section: Document) => section.blockType === 'process')
+  const story = (project.sections || []).filter((section: Document) => section.blockType === 'richContent')
+  const ending = (project.sections || []).filter((section: Document) => !['process', 'richContent'].includes(section.blockType))
+  const overview = project.content?.root?.children || []
+  const richText = (children: Document[]) => ({ ...project.content, root: { ...project.content?.root, children } })
+  const firstImage = project.gallery?.[0]?.image || project.coverImage
   return (
     <>
+      <DocumentStructuredData collection="projects" document={project} />
       <section className="section case-hero">
         <div className="container">
           <p className="breadcrumb">
@@ -31,16 +42,27 @@ export default async function CaseStudy({ params }: Props) {
             <span> / </span>
             <Link href="/projects">{labels.projectsLink || 'Projects'}</Link>
           </p>
-          <Eyebrow>{project.industry}</Eyebrow>
           <Heading title={project.title} as="h1" />
           <p className="case-description">{project.summary}</p>
-          <Picture
-            media={project.coverImage}
-            alt={project.title}
-            className="case-cover"
-            priority
-            sizes="90vw"
-          />
+          {mediaURL(project.coverImage) ? (
+            <div className="case-cover-stage" style={{ '--case-cover-ratio': coverRatio } as CSSProperties}>
+              <a
+                href={mediaURL(project.coverImage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="case-cover-link"
+                aria-label={`Open ${project.title} screenshot (new tab)`}
+              >
+                <Picture
+                  media={project.coverImage}
+                  alt={project.title}
+                  className="case-cover"
+                  priority
+                  sizes="(max-width: 760px) 80vw, 65vw"
+                />
+              </a>
+            </div>
+          ) : null}
         </div>
       </section>
       <div className="container case-facts">
@@ -74,49 +96,56 @@ export default async function CaseStudy({ params }: Props) {
           </div>
         ) : null}
       </div>
-      <section className="section">
-        <div className="container content-narrow">
-          <FormattedText data={project.content} />
-          {project.challenge || project.solution ? (
+      <div className="case-body">
+        <section className="case-overview">
+          <div className="case-overview__copy">
+            <p className="case-kicker">// About the project</p>
+            <h2>{workflow[0]?.title || project.title}</h2>
+            <FormattedText data={richText(overview.slice(0, 1))} />
+          </div>
+          <Picture media={firstImage} alt={project.title} className="case-overview__image" sizes="75vw" />
+        </section>
+        {overview.length > 1 ? (
+          <section className="case-context">
+            <h2 className="case-kicker">// {project.title}</h2>
+            <FormattedText data={richText(overview.slice(1))} />
+          </section>
+        ) : null}
+        {project.challenge || project.solution ? (
+          <section className="case-challenges-section">
+            <h2 className="case-section-title">Challenges and solutions</h2>
             <div className="case-challenges">
-              {project.challenge ? (
-                <article>
-                  <h2>{labels.challengeHeading || 'The challenge'}</h2>
-                  <p>{project.challenge}</p>
-                </article>
-              ) : null}
-              {project.solution ? (
-                <article>
-                  <h2>{labels.solutionHeading || 'Our approach'}</h2>
-                  <p>{project.solution}</p>
-                </article>
-              ) : null}
+              {project.challenge ? <article><h3>{labels.challengeHeading || 'The challenge'}</h3><p>{project.challenge}</p></article> : null}
+              {project.solution ? <article><h3>{labels.solutionHeading || 'Our approach'}</h3><p>{project.solution}</p></article> : null}
             </div>
-          ) : null}
-        </div>
-      </section>
-      {project.gallery?.length ? (
-        <Blocks
-          blocks={[{ blockType: 'gallery', title: labels.galleryHeading, images: project.gallery }]}
-          context={context}
-        />
-      ) : null}
-      {project.results?.length ? (
-        <section className="section case-results">
-          <div className="container">
-            <Heading title={labels.resultsHeading || 'The outcome'} />
+          </section>
+        ) : null}
+        {story.map((section: Document) => (
+          <section className="case-story" key={section.id || section.title}>
+            <h2 className="case-section-title">{section.title}</h2>
+            <FormattedText data={section.content} />
+          </section>
+        ))}
+        {project.gallery?.length ? (
+          <div className="case-screens">
+            <Blocks blocks={[{ blockType: 'gallery', title: 'Inside the application', images: project.gallery }]} context={context} />
+          </div>
+        ) : null}
+        {workflow.length ? <div className="case-journey"><Blocks blocks={workflow} context={context} /></div> : null}
+        {project.results?.length ? (
+          <section className="case-results">
+            <h2 className="case-section-title">{labels.resultsHeading || 'The outcome'}</h2>
             <div className="case-results__grid">
               {project.results.map((result: Document) => (
                 <article key={result.id || result.label}>
-                  <h3>{result.value}</h3>
-                  <p>{result.label}</p>
+                  <h3>{result.value}</h3><p className="case-results__label">{result.label}</p>
                   {result.description ? <p>{result.description}</p> : null}
                 </article>
               ))}
             </div>
-          </div>
-        </section>
-      ) : null}
+          </section>
+        ) : null}
+      </div>
       {testimonial ? (
         <Blocks
           blocks={[
@@ -132,7 +161,6 @@ export default async function CaseStudy({ params }: Props) {
           context={context}
         />
       ) : null}
-      <Blocks blocks={project.sections || []} context={context} formOwner={{ collection: 'projects', id: project.id }} />
       <div className="container back-link">
         <Link href="/projects">← {labels.backToProjects || 'Back to projects'}</Link>
         {project.projectURL ? (
@@ -141,6 +169,7 @@ export default async function CaseStudy({ params }: Props) {
           </a>
         ) : null}
       </div>
+      <Blocks blocks={ending} context={context} formOwner={{ collection: 'projects', id: project.id }} />
     </>
   )
 }

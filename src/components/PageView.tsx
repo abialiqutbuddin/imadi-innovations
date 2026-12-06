@@ -1,35 +1,17 @@
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getDocument, getSiteContext } from '@/lib/cms'
-import { mediaURL, type Document } from '@/lib/content'
+import { getDocument, getSettings, getSiteContext } from '@/lib/cms'
+import { type Document } from '@/lib/content'
+import { documentMetadata } from '@/lib/seo'
 import { Blocks } from './Blocks'
 import { PreviewPage } from './Preview'
+import { DocumentStructuredData } from './StructuredData'
 
 export async function pageMetadata(collection: string, slug: string): Promise<Metadata> {
-  const document = await getDocument(collection, slug)
+  const [document, settings] = await Promise.all([getDocument(collection, slug), getSettings()])
   if (!document) return {}
-  const description =
-    document.seo?.description || document.description || document.summary || document.excerpt
-  const image = mediaURL(document.seo?.image || document.coverImage)
-  const url =
-    slug === 'home'
-      ? '/'
-      : collection === 'pages'
-        ? `/${slug}`
-        : `/${collection === 'posts' ? 'insights' : collection}/${slug}`
-  return {
-    title: document.seo?.title ? { absolute: document.seo.title } : document.title,
-    description,
-    robots: document.seo?.noIndex ? { index: false, follow: true } : undefined,
-    alternates: { canonical: url },
-    openGraph: {
-      title: document.seo?.title || document.title,
-      description,
-      url,
-      ...(image ? { images: [image] } : {}),
-    },
-  }
+  return documentMetadata(collection, document, settings)
 }
 
 export async function PageView({ slug }: { slug: string }) {
@@ -42,7 +24,10 @@ export async function PageView({ slug }: { slug: string }) {
   return draft.isEnabled ? (
     <PreviewPage page={page} context={context} />
   ) : (
-    <Blocks blocks={page.layout || []} context={context} formOwner={{ collection: 'pages', id: page.id }} />
+    <>
+      <DocumentStructuredData collection="pages" document={page} />
+      <Blocks blocks={page.layout || []} context={context} formOwner={{ collection: 'pages', id: page.id }} />
+    </>
   )
 }
 

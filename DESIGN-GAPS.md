@@ -1,5 +1,43 @@
 # Figma review and gap log
 
+## Whole-site follow-up — 6 December 2026
+
+The remaining shared sections and page templates have a further measured fidelity pass. See [the whole-site review](docs/figma-full-site-review-20261206.md) and [actual browser captures](output/website-review-complete-20261206/README.md). The original footer background raster remains unavailable; its CSS glow is an approximation. Actual project content, the extra HR promotion and extra portfolio items are retained. The older entries below are historical and should not be read as the status of the current local changes. Nothing in this follow-up has been deployed.
+
+## Follow-up - 5 December 2026
+
+Reviewed the current Design page's six desktop frames and compared the Home hero,
+product composition and case-study hero against the local website. The follow-up
+focuses on visual design while retaining the updated business copy and actual app
+screenshots. The shared browser canvas was available; the connected Figma account
+could not read the file through MCP. No Figma layers were changed.
+
+- Restored the floating product composition from `8064:412` using the actual Tijarat
+  invoices, inventory, orders and purchases captures. Each image opens at full size.
+  The single-image limitation described in the earlier G06 entry is resolved.
+- Matched the pale background, title scale and framed screen treatment of the
+  case-study hero `8213:1479`. Real landscape and portrait captures retain their
+  proportions. The expanded galleries now use the same soft panel treatment.
+- Replaced the portfolio hero's older DockiShip login capture with the current
+  inventory screen and a framed presentation. Tightened the heading to fit the
+  source's two-line composition.
+- Checked Home, service, portfolio, case-study, About and Contact page layouts in
+  the local browser. Checked the changed product, portfolio and case layouts at
+  375 CSS pixels. Long capability labels use smaller type to avoid breaking words.
+- Added the original Imadi M mark as a multi-size `favicon.ico`, alongside the
+  existing SVG icon and Apple icon. Verified the automatic metadata links and 200
+  response from `/favicon.ico`.
+
+The new Products and HR Portal pages use the shared visual system. Dedicated
+mobile/tablet frames and corresponding product-page frames were not found among
+the six main Design-page references. Responsive versions are adaptations; no
+pixel-identical claim is made for different content or screen artwork.
+
+All changes remain local and undeployed. The review below records the earlier
+18 October baseline; its counts and single-image notes are historical.
+
+## Earlier review - 18 October 2026
+
 Updated 18 October 2026 against Imadi Innovations Website, file `4YOqW3WUKIlEaocLabMIXP`. The 17 October review used the browser, Figma editor, Prototype settings and Motion timeline. The follow-up inspected the live browser prototype and recovered exact Contact/CTA artwork. Local revision checks are recorded separately in [VERIFICATION.md](VERIFICATION.md).
 
 The user reports that the website design is complete and the brand book is still pending. That brand book does not block this website update. The entries below distinguish source coverage, authentic content and project artwork from unfinished design; they do not assume the designer still needs to finish every listed item.

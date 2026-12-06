@@ -6,12 +6,12 @@
  * No illustrative testimonials, statistics, or measured project outcomes are seeded.
  * See work/content-research.md for sources and editorial decisions.
  */
+import brandCopy from './brand-copy.json'
 
 export const company = {
   name: 'Imadi Innovations',
-  tagline: 'Thoughtful design. Practical software.',
-  description:
-    'We design and build mobile apps, web platforms, desktop software, and connected workflows around the way your business works.',
+  tagline: brandCopy.company.tagline,
+  description: brandCopy.company.description,
   email: 'hello@imadi-innovations.com',
   phone: '+92 333 036 5252',
   address: 'Karachi, Pakistan',
@@ -22,11 +22,10 @@ export const company = {
 }
 
 export const hero = {
-  eyebrow: 'DESIGN MEETS DEVELOPMENT',
-  lines: ['Designing the Next', 'Generation of', 'Business Software.'],
-  highlightLine: 2,
-  description:
-    'From the first sketch to the systems behind it, we turn complex workflows into clear digital experiences. Built for your people. Ready for your next chapter.',
+  eyebrow: brandCopy.heroes.home.eyebrow,
+  lines: [brandCopy.heroes.home.title, brandCopy.heroes.home.highlight],
+  highlightLine: 1,
+  description: brandCopy.heroes.home.description,
 }
 
 export const services = [
@@ -152,42 +151,46 @@ export const faqs = [
   {
     question: 'What kind of businesses do you work with?',
     answer:
-      'We work with businesses and teams that need clearer ways to manage their operations. Our public portfolio includes healthcare administration, HR, logistics, event coordination, restaurant operations, education, and wellness.',
+      'We develop custom business software across logistics, healthcare administration, people management, events, retail and wholesale. Our work includes web platforms, mobile applications, desktop systems and integrations built around the needs of a business and its users.',
   },
   {
     question: 'Can you improve an existing system?',
     answer:
-      'Yes. We can start by reviewing your current software, workflow, and technical setup. From there, we can recommend a focused improvement, a new integration, or a phased rebuild based on what is worth keeping.',
+      'Yes. We review the current application, code access, database and integrations before proposing changes. Work can include fixing a specific workflow, adding reports or approvals, connecting another system, migrating data or planning a phased rebuild.',
   },
   {
     question: 'Do we need a detailed specification before we talk?',
     answer:
-      'No. Bring the problem, a few examples of the current process, and the outcome you want. We can help turn those into a clear scope and practical next steps.',
+      'No. Start with the process you want to improve, the people involved and examples of the forms or records you use. We can help define the screens, rules, integrations and first release. For our own products, we can start with a demonstration of the workflows you need.',
   },
   {
     question: 'How long will our project take?',
     answer:
-      'Timing depends on the scope, integrations, content, and review process. After discovery, we agree on the first release and share a delivery plan. A focused first version is often the best place to start.',
+      'We give a delivery plan after reviewing the scope, integrations, data migration and review requirements. The proposal separates the first release from later additions and identifies what we need from your team. Product setup is estimated separately from custom development.',
   },
   {
     question: 'How do you work out the project cost?',
     answer:
-      'We estimate the work after understanding your goals and the features needed for the first release. The proposal explains the scope, delivery stages, and any separate hosting, service, or maintenance costs.',
+      'Custom software is quoted against the agreed features, integrations, migration and delivery stages. Hosting, third-party charges, training and ongoing support are identified in the proposal where applicable. Our own products have their setup and licensing explained separately.',
   },
   {
     question: 'Can you connect the tools we already use?',
     answer:
-      'We can assess integrations with your existing forms, databases, APIs, CRMs, payment services, and other tools. Feasibility depends on the access and integration options each provider offers.',
+      'We assess APIs, file imports and access to your existing systems. Our work includes marketplace orders, messaging, attendance sources and operational data exchange. We confirm provider permissions, available data and integration limits before including a connection in the scope.',
   },
   {
-    question: 'Will we be able to update this website ourselves?',
+    question: 'Can our team manage the software after launch?',
     answer:
-      'Yes. This website is built around editable content and reusable sections. Your team can manage services, projects, articles, FAQs, images, and approved testimonials through the admin panel. New kinds of layouts or features can be added when you need them.',
+      'We plan the administration and access your team will need alongside the main application. This can include managing users, updating records, reviewing requests and maintaining content. The handover covers the agreed tools, responsibilities and training, with ongoing support arranged around the project or product.',
   },
   {
     question: 'What happens after launch?',
     answer:
-      'We can plan support, maintenance, and further improvements with you. The support scope, responsibilities, and ongoing costs are agreed separately so expectations stay clear.',
+      'We agree the handover, user training, hosting responsibilities and support arrangement before rollout. Maintenance, incident support and additional features are scoped separately. For our products, we explain the support and update terms included in the proposed setup.',
+  },
+  {
+    question: 'Do you sell products as well as build custom software?',
+    answer: 'Yes. Alongside our custom software work, we develop and sell business products of our own. You can explore them in Our Own Products and request a demonstration of the workflows relevant to your team.',
   },
 ]
 
@@ -327,7 +330,7 @@ export const postSeeds = [
     title: 'When your spreadsheets become a software brief',
     slug: 'when-spreadsheets-become-a-software-brief',
     excerpt:
-      'You do not need to throw away a process that works. Start by finding the handoffs, repeated entry, and missing visibility that slow it down.',
+      'Find the handoffs, repeated entry and missing visibility that turn a spreadsheet into a software brief.',
     body: [
       'A spreadsheet is often the first useful business system. It is familiar, flexible, and quick to change. The difficulty starts when several people need to update the same information, follow the same approval steps, or know which version is current.',
       'Before choosing software, map one complete piece of work. Where does an order or request begin? Who adds information? What gets copied into another sheet? Who decides what happens next? Use a real example and follow it all the way to completion.',
@@ -341,7 +344,7 @@ export const postSeeds = [
     title: 'A useful first release starts with a smaller question',
     slug: 'a-useful-first-release-starts-with-a-smaller-question',
     excerpt:
-      'Instead of asking for every feature, ask what the first version must help a real person finish. That is where a focused product begins.',
+      'Choose the task a real person needs to finish, then scope a first release around that journey.',
     body: [
       'An early product idea usually comes with plenty of possibilities. Accounts, notifications, reports, subscriptions, integrations, and a mobile app may all sound essential. A useful first release begins by deciding which problem needs an answer first.',
       'Choose a user and a specific task. A customer needs to make a booking. A coordinator needs to assign work. A shop owner needs to record a sale and see the remaining stock. Describe the beginning, the decision points, and the finished result in plain language.',
@@ -355,7 +358,7 @@ export const postSeeds = [
     title: 'Where AI belongs in a business workflow',
     slug: 'where-ai-belongs-in-a-business-workflow',
     excerpt:
-      'Start with a repeatable task, connect it to the right information, and give people a clear way to review the result.',
+      'Connect a repeatable task to the right information, with a clear way for people to review the result.',
     body: [
       'A useful AI project starts with work people already understand. Reading an incoming document, finding information in a knowledge base, or preparing a first summary are clearer starting points than adding a chatbot without a defined purpose.',
       'Pick one task and describe the input and expected output. For document extraction, list the fields needed and show examples of different document layouts. For search, decide which sources the answer should use. For summaries, explain what the reader needs to decide next.',

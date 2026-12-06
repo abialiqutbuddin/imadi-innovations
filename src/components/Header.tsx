@@ -11,6 +11,7 @@ export function Header({ settings }: { settings: Document }) {
   const [open, setOpen] = useState(false)
   const menuToggle = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
+  const hasContactLink = (settings.navigation || []).some((item: Document) => item.href?.replace(/\/$/, '') === '/contact')
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
     if (!open) return
@@ -69,6 +70,11 @@ export function Header({ settings }: { settings: Document }) {
               {item.label}
             </Link>
           ))}
+          {!hasContactLink ? (
+            <Link className="nav-contact" href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined} onClick={() => setOpen(false)}>
+              {settings.labels?.contactLink || 'Contact'}
+            </Link>
+          ) : null}
         </nav>
         <div className="header-booking">
           <Button href={settings.booking?.href || '/contact'}>

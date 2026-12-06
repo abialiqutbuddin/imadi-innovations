@@ -48,15 +48,16 @@ export function ProjectFilter({
               fallback={project.fallbackImage}
               alt={project.title}
             />
-            <h2>
-              {project.title}
-              <span aria-hidden="true"> ↗</span>
-            </h2>
-            <p>{project.summary}</p>
-            <div className="tags">
+            <div className="project-card__body">
+              <div className="project-card__copy">
+                <h2>{project.title}</h2>
+                <p>{project.summary}</p>
+              </div>
+              <div className="tags">
               {category(project).map((c) => (
                 <span key={c}>{c}</span>
               ))}
+              </div>
             </div>
           </Link>
         ))}

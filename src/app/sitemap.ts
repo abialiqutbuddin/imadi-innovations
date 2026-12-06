@@ -1,10 +1,11 @@
 import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { siteOrigin } from '@/lib/seo'
 export const dynamic = 'force-dynamic'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayload({ config })
-  const origin = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3100'
+  const origin = siteOrigin()
   const groups = await Promise.all(
     ['pages', 'services', 'projects', 'posts'].map(async (collection) => {
       const { docs } = await payload.find({

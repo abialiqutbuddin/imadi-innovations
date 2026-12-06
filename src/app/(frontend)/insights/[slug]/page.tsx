@@ -4,6 +4,7 @@ import { getDocument, getSiteContext } from '@/lib/cms'
 import { Blocks, FormattedText } from '@/components/Blocks'
 import { Eyebrow, Heading, Picture } from '@/components/ui'
 import { pageMetadata } from '@/components/PageView'
+import { DocumentStructuredData } from '@/components/StructuredData'
 type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props) {
   return pageMetadata('posts', (await params).slug)
@@ -16,6 +17,7 @@ export default async function Article({ params }: Props) {
   if (!post) notFound()
   return (
     <>
+      <DocumentStructuredData collection="posts" document={post} />
       <article className="section article-page">
         <div className="container content-narrow">
           <p className="breadcrumb">

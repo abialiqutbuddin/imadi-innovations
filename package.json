@@ -15,6 +15,7 @@
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
     "seed": "tsx scripts/seed.ts",
+    "content:refresh": "tsx scripts/refresh-website-content.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
@@ -25,7 +26,7 @@
     "@payloadcms/richtext-lexical": "3.91.0",
     "@payloadcms/ui": "3.91.0",
     "graphql": "^16.11.0",
-    "next": "16.4.2",
+    "next": "16.4.6",
     "nodemailer": "^10.1.7",
     "payload": "3.91.0",
     "react": "19.3.1",

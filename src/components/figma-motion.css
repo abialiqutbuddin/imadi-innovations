@@ -5,7 +5,9 @@
   container-type: inline-size;
   isolation: isolate;
   overflow: hidden;
-  border: clamp(2px, 0.208333vw, 4px) solid #f9f8ff;
+  /* Figma strokes sit inside the frame without subtracting from its padding. */
+  border: 0;
+  box-shadow: inset 0 0 0 clamp(2px, 0.208333333vw, 4px) #f9f8ff;
   border-radius: clamp(14px, 1.041667vw, 20px);
   background: #f9f8ff;
   transition: none;
@@ -146,6 +148,7 @@
    Both states: vertical padding 6 and a 20px content line (32px total height).
    Width remains Hug so editable CMS labels are never forced into the sample's 153px. */
 .problem-card .text-link {
+  font-size: clamp(15px, 0.9375vw, 18px);
   gap: 10px;
   padding: 6px 0;
   border: 0;

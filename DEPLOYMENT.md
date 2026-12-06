@@ -10,6 +10,20 @@ Persistent files are `/srv/imadi/shared/.env` and `/srv/imadi/shared/media`. Pro
 
 ## Operations
 
+### Publishing the reviewed website content
+
+Code deployments preserve the CMS. For the December 2026 website revision, run the following as `imadi` from the newly deployed `/srv/imadi/current`, with `/srv/imadi/shared/.env` exported:
+
+```sh
+npm run content:refresh -- --release
+# Inspect .work/website-content-release-plan.json and its printed SHA-256.
+# Run /usr/local/sbin/imadi-backup as root before applying.
+npm run content:refresh -- --release --apply-reviewed <reviewed-plan-sha256>
+npm run content:refresh -- --release
+```
+
+The release command verifies the dedicated production origin/database and disables schema synchronization. It refuses a changed plan or unpublished drafts, checks record revisions, then publishes the approved marketing records and screenshot references in one database transaction. It never updates users, enquiries or email settings. Uploaded image files can remain unreferenced if a database transaction rolls back. Keep the plan with the deployment record; the final dry run should report no changes. This is an explicit one-off publication, not an automatic overwrite on future code releases.
+
 Owner SSH key: `~/.ssh/imadi_hosthatch_ed25519`. Application runs as Unix user `imadi`; SSH password login is disabled. PostgreSQL and Node bind to loopback; only SSH and HTTP/HTTPS are allowed through the firewall.
 
 ```sh
