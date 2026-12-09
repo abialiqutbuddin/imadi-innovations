@@ -440,8 +440,8 @@ async function seed() {
       refreshAssets.screens[image.filename] = id
       if (image.project === 'tijarat-hr-portal') {
         hrGallery.push({ image: id, caption: image.caption })
-        if (image.filename === 'hr-portal-dashboard.webp') refreshAssets.hrDashboard = id
-        if (image.filename === 'hr-portal-company-setup.webp') refreshAssets.hrSetup = id
+        if (image.filename === 'hr-portal-dashboard-20261209.webp') refreshAssets.hrDashboard = id
+        if (image.filename === 'hr-portal-company-setup-20261204.webp') refreshAssets.hrSetup = id
       } else if (image.project === 'tijarat') {
         tijaratGallery.push({ image: id, caption: image.caption })
         if (image.cover) refreshAssets.tijaratImage = id

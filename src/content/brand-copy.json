@@ -4,7 +4,7 @@
     "description": "Imadi Innovations develops custom business software for the way your company works. We bring design, web, mobile and desktop development, and system integration together to connect people, information and everyday operations.",
     "introduction": "Imadi Innovations is a software development company based in Karachi, Pakistan. We build custom business software that brings the people, information and processes behind an operation together.",
     "servicesParagraph": "We design and develop web, mobile and desktop applications around the way a business operates. Our work ranges from warehouse and marketplace platforms to healthcare administration and event coordination, connecting the people, information and decisions behind each service.",
-    "productsParagraph": "We also develop and sell Tijarat and Tijarat HR Portal. These products bring our experience in business software to retail, wholesale and HR teams, with connected tools for billing, stock, employee administration, attendance and payroll.",
+    "productsParagraph": "We also develop and sell Tijarat and HR Portal. These products bring our experience in business software to retail, wholesale and HR teams, with connected tools for billing, stock, employee administration, attendance and payroll.",
     "aboutParagraphs": [
       "Every business has its own way of serving customers, managing people and getting work done. When information is spread across spreadsheets, messages and separate applications, even routine tasks become harder to follow. Imadi Innovations builds software that brings those activities into a clearer working environment.",
       "Based in Karachi, we combine interface design, software engineering and system integration across web, mobile and desktop. Our portfolio includes logistics, healthcare administration, people management and event coordination. We work with businesses to develop new applications, improve existing platforms and connect the systems they rely on."
@@ -55,10 +55,10 @@
       "description": "Alongside our custom software services, we develop and sell business products of our own. Explore the products below and see how their existing workflows could support your team."
     },
     "hr-portal": {
-      "eyebrow": "TIJARAT HR PORTAL · PEOPLE MANAGEMENT",
+      "eyebrow": "HR PORTAL · PEOPLE MANAGEMENT",
       "title": "Your people.",
       "highlight": "A connected workplace.",
-      "description": "Give HR teams, managers and employees a shared place to manage the working day. Tijarat HR Portal brings employee records, attendance, leave and payroll together, with access and approvals that follow each person's responsibilities."
+      "description": "Give HR teams, managers and employees a shared place to manage the working day. HR Portal brings employee records, attendance, leave and payroll together, with access and approvals that follow each person's responsibilities."
     }
   },
   "services": {
@@ -390,14 +390,14 @@
     "tijarat-hr-portal": {
       "summary": "Our people-management product brings employee administration, working time and payroll together, giving HR teams, managers and employees a shared company workspace.",
       "challenge": "People administration involves repeated handoffs between employees, managers and HR. Profiles, attendance, requests and monthly pay need to stay connected, while each person needs access suited to their responsibilities.",
-      "solution": "We developed Tijarat HR Portal with guided company setup, employee profiles, time and request workflows, and payroll administration. Configurable access and approvals support participation across the organization, from employee self-service to HR review.",
+      "solution": "We developed HR Portal with guided company setup, employee profiles, time and request workflows, and payroll administration. Configurable access and approvals support participation across the organization, from employee self-service to HR review.",
       "overview": [
-        "Tijarat HR Portal is developed and sold by Imadi Innovations. It connects employee information, attendance, leave, loans and payroll in one company workspace, helping different teams work from the same people information.",
+        "HR Portal is developed and sold by Imadi Innovations. It connects employee information, attendance, leave, loans and payroll in one company workspace, helping different teams work from the same people information.",
         "Guided setup brings company details, policies, locations and user access into the product. Employees can manage relevant personal tasks while managers and HR teams work through the reviews and administration assigned to them."
       ],
       "profileNeed": "People administration needs a shared employee record, with working time, requests and pay connected across employees, managers and HR.",
       "profileSolution": "Our HR product brings company setup, employee profiles, attendance, leave and payroll into one workspace, with configurable access and approvals supporting the people responsible for each activity.",
-      "seoDescription": "Explore Tijarat HR Portal, Imadi Innovations people-management software connecting company setup, employee records, attendance and payroll."
+      "seoDescription": "Explore HR Portal, Imadi Innovations people-management software connecting company setup, employee records, attendance and payroll."
     }
   }
 }

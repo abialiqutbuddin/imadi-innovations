@@ -38,45 +38,67 @@ export const portfolioMedia: PortfolioMedia[] = [
   },
   {
     project: 'tijarat-hr-portal',
-    filename: 'hr-portal-dashboard.webp',
-    alt: 'Tijarat HR Portal dashboard showing employee status and workforce movement',
-    caption: 'Organization dashboard. Fictional demonstration records.',
+    filename: 'hr-portal-dashboard-20261209.webp',
+    alt: 'HR Portal organization dashboard with attendance, requests and workforce activity',
+    caption: 'Organization dashboard with daily attendance and requests. Fictional demonstration records.',
     credit:
-      'Imadi Innovations HR Portal sales demonstration, 3 December 2026; actual frontend with fictional API records.',
+      'Imadi Innovations HR Portal dashboard refresh, 9 December 2026; actual current frontend with locally intercepted fictional API records.',
+    cover: true,
   },
   {
     project: 'tijarat-hr-portal',
-    filename: 'hr-portal-company-setup.webp',
-    alt: 'Tijarat HR Portal company setup checklist and company details form',
+    filename: 'hr-portal-personal-dashboard-20261209.webp',
+    alt: 'HR Portal My day dashboard with personal attendance, requests and announcements',
+    caption: 'My day: personal attendance, requests and announcements. Fictional demonstration records.',
+    credit: 'Imadi Innovations HR Portal dashboard refresh, 9 December 2026; actual frontend with fictional API records.',
+  },
+  {
+    project: 'tijarat-hr-portal',
+    filename: 'hr-portal-team-dashboard-20261209.webp',
+    alt: 'HR Portal My team dashboard showing attendance exceptions and requests awaiting review',
+    caption: 'My team: daily attendance and requests awaiting review. Fictional demonstration records.',
+    credit: 'Imadi Innovations HR Portal dashboard refresh, 9 December 2026; actual frontend with fictional API records.',
+  },
+  {
+    project: 'tijarat-hr-portal',
+    filename: 'hr-portal-payroll-dashboard-20261209.webp',
+    alt: 'HR Portal payroll and finance dashboard showing released payroll and the next payroll estimate',
+    caption: 'Payroll and finance: released payroll, costs and the next payroll estimate. Fictional demonstration records.',
+    credit: 'Imadi Innovations HR Portal dashboard refresh, 9 December 2026; actual frontend with fictional API records.',
+  },
+  {
+    project: 'tijarat-hr-portal',
+    filename: 'hr-portal-company-setup-20261204.webp',
+    alt: 'HR Portal company setup checklist and company details form',
     caption:
       'Company setup, working rules and access configuration. Fictional demonstration records.',
     credit:
-      'Imadi Innovations HR Portal sales demonstration, 3 December 2026; actual frontend with fictional API records.',
+      'Imadi Innovations HR Portal catalogue demonstration, 4 December 2026; actual frontend with fictional API records.',
   },
   {
     project: 'tijarat-hr-portal',
-    filename: 'hr-portal-attendance.webp',
-    alt: 'Tijarat HR Portal weekly attendance with employee schedules',
+    filename: 'hr-portal-attendance-20261204.webp',
+    alt: 'HR Portal weekly attendance with employee schedules',
     caption: 'Weekly attendance and work-location filters. Fictional demonstration records.',
     credit:
-      'Imadi Innovations HR Portal sales demonstration, 3 December 2026; actual frontend with fictional API records.',
+      'Imadi Innovations HR Portal catalogue demonstration, 4 December 2026; actual frontend with fictional API records.',
   },
   {
     project: 'tijarat-hr-portal',
-    filename: 'hr-portal-permissions.webp',
-    alt: 'Tijarat HR Portal role permissions and employee profile access settings',
+    filename: 'hr-portal-permissions-20261204.webp',
+    alt: 'HR Portal role permissions and employee profile access settings',
     caption: 'Role permissions for employee information and actions. Demonstration configuration.',
     credit:
-      'Imadi Innovations HR Portal sales demonstration, 3 December 2026; actual frontend with fictional API records.',
+      'Imadi Innovations HR Portal catalogue demonstration, 4 December 2026; actual frontend with fictional API records.',
   },
   {
     project: 'tijarat-hr-portal',
-    filename: 'hr-portal-profile.webp',
-    alt: 'Tijarat HR Portal employee self-service profile with fictional employee details',
+    filename: 'hr-portal-profile-20261204.webp',
+    alt: 'HR Portal employee self-service profile with fictional employee details',
     caption:
       'Employee self-service profile. Disconnected development fixture with fictional records.',
     credit:
-      'Imadi Innovations HR Portal development fixture, 3 December 2026; no backend connection.',
+      'Imadi Innovations HR Portal development fixture, 4 December 2026; no backend connection.',
   },
   ...[
     [
@@ -192,6 +214,7 @@ export const portfolioMedia: PortfolioMedia[] = [
 
 /** Replace the old single login/composite captures, while retaining other editor images. */
 export const legacyPortfolioFiles: Record<string, string[]> = {
+  'tijarat-hr-portal': ['hr-portal-dashboard.webp', 'hr-portal-company-setup.webp', 'hr-portal-attendance.webp', 'hr-portal-permissions.webp', 'hr-portal-profile.webp'],
   dockiship: ['dockiship-desktop.png'],
   eclinicassist: ['eclinicassist-desktop.png'],
   lynchr: ['lynchr-desktop.png'],

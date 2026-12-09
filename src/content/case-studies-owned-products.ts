@@ -1,6 +1,6 @@
 import type { CaseStudyContent } from './case-study-types'
 
-/** Supported by Tijarat HR Portal's product map, onboarding and policy documentation. */
+/** Supported by HR Portal's product map, onboarding and policy documentation. */
 export const ownedProductCaseStudies: Record<string, CaseStudyContent> = {
   'tijarat-hr-portal': {
     summary:
@@ -10,7 +10,7 @@ export const ownedProductCaseStudies: Record<string, CaseStudyContent> = {
     solution:
       'We built a company workspace with guided setup, employee profiles, time and request workflows, salary administration and configurable permissions. Company policies, documents and reporting support the work around those records.',
     overview: [
-      'Tijarat HR Portal is software developed and sold by Imadi Innovations. It brings employee administration, attendance, leave, loans and payroll into a single company workspace, with different views for employees, approvers and HR teams.',
+      'HR Portal is software developed and sold by Imadi Innovations. It brings employee administration, attendance, leave, loans and payroll into a single company workspace, with different views for employees, approvers and HR teams.',
       'Company setup covers employer identity, organizational structure, working hours, leave, benefits, approval roles and documents. A demonstration helps identify which modules, integrations and configuration a business needs before setup is scoped.',
     ],
     workflowTitle: 'From company setup to monthly payroll',

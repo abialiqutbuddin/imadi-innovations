@@ -24,6 +24,8 @@ npm run content:refresh -- --release
 
 The release command verifies the dedicated production origin/database and disables schema synchronization. It refuses a changed plan or unpublished drafts, checks record revisions, then publishes the approved marketing records and screenshot references in one database transaction. It never updates users, enquiries or email settings. Uploaded image files can remain unreferenced if a database transaction rolls back. Keep the plan with the deployment record; the final dry run should report no changes. This is an explicit one-off publication, not an automatic overwrite on future code releases.
 
+For the 9 December HR Portal name and screenshot update, append `--only-hr-portal` to both commands. Its plan is `.work/hr-portal-content-release-plan.json`; it limits uploads to HR Portal screenshots and publication to the existing Home, Products, HR Portal and HR product case-study records. Review their before/after data and apply only the printed digest. Existing public addresses are preserved.
+
 Owner SSH key: `~/.ssh/imadi_hosthatch_ed25519`. Application runs as Unix user `imadi`; SSH password login is disabled. PostgreSQL and Node bind to loopback; only SSH and HTTP/HTTPS are allowed through the firewall.
 
 ```sh

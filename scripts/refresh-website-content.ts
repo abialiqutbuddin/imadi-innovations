@@ -3,6 +3,7 @@
  * Apply to the local preview: npm run content:refresh -- --apply
  * Production: --release generates a plan; --release --apply-reviewed <sha256>
  * publishes only that exact reviewed plan on the dedicated Imadi production host.
+ * Add --only-hr-portal to limit publication to the existing HR product surfaces.
  */
 import path from 'node:path'
 import { mkdir, writeFile, access, readFile } from 'node:fs/promises'
@@ -27,6 +28,8 @@ import { projectStoryFields } from '../src/content/project-case-studies'
 
 nextEnv.loadEnvConfig(process.cwd())
 const release = process.argv.includes('--release')
+const hrPortalOnly = process.argv.includes('--only-hr-portal')
+const scope = hrPortalOnly ? 'hr-portal' : 'website'
 const reviewedIndex = process.argv.indexOf('--apply-reviewed')
 const approvedDigest = reviewedIndex >= 0 ? process.argv[reviewedIndex + 1] || '' : ''
 const apply = process.argv.includes('--apply') || reviewedIndex >= 0
@@ -99,7 +102,8 @@ try {
   })) as Data
   const uploads: Data[] = []
   const media = new Map(records.media.map((item) => [item.filename, item.id]))
-  for (const item of portfolioMedia) {
+  const sourceMedia = hrPortalOnly ? portfolioMedia.filter((item) => item.project === 'tijarat-hr-portal') : portfolioMedia
+  for (const item of sourceMedia) {
     await access(path.resolve('public/company/projects', item.filename))
     if (!media.has(item.filename)) {
       uploads.push(item)
@@ -115,13 +119,17 @@ try {
     tijaratGallery: portfolioMedia
       .filter((item) => item.project === 'tijarat')
       .map((item) => ({ image: media.get(item.filename), caption: item.caption })),
-    hrDashboard: media.get('hr-portal-dashboard.webp'),
-    hrSetup: media.get('hr-portal-company-setup.webp'),
+    hrDashboard: media.get('hr-portal-dashboard-20261209.webp'),
+    hrSetup: media.get('hr-portal-company-setup-20261204.webp'),
     hrGallery,
   }
   const changes: Change[] = []
   const skippedDrafts: string[] = []
   function plan(collection: CollectionSlug, key: string, data: Data, current?: Data) {
+    if (hrPortalOnly && !(
+      (collection === 'pages' && ['home', 'products', 'hr-portal'].includes(key)) ||
+      (collection === 'projects' && key === 'tijarat-hr-portal')
+    )) return
     if (current && current._status !== 'published') {
       skippedDrafts.push(`${collection}/${key}`)
       return
@@ -232,8 +240,8 @@ try {
     Object.fromEntries(Object.keys(settingsData).map((key) => [key, settings[key]])),
     settingsData,
   )
-  const updateSettings = settingsChanged && settings._status === 'published'
-  if (settingsChanged && !updateSettings) skippedDrafts.push('site-settings')
+  const updateSettings = !hrPortalOnly && settingsChanged && settings._status === 'published'
+  if (!hrPortalOnly && settingsChanged && !updateSettings) skippedDrafts.push('site-settings')
   const planData = {
     uploads: await Promise.all(uploads.map(async (item) => ({
       ...item,
@@ -245,7 +253,7 @@ try {
   }
   const digest = contentReleaseDigest(planData)
   const mode = `${release ? 'production' : 'local'}-${apply ? 'apply' : 'dry-run'}`
-  const output = path.resolve(release ? '.work/website-content-release-plan.json' : '.work/website-content-refresh-plan.json')
+  const output = path.resolve(`.work/${scope}-content-${release ? 'release' : 'refresh'}-plan.json`)
   await mkdir(path.dirname(output), { recursive: true })
   // Retain the exact before/after record and source asset hashes for this publication.
   await writeFile(
@@ -254,6 +262,7 @@ try {
       {
         generatedAt: new Date().toISOString(),
         mode,
+        scope,
         digest,
         ...planData,
       },
@@ -265,6 +274,7 @@ try {
     JSON.stringify(
       {
         mode,
+        scope,
         digest,
         uploads: uploads.map((item) => item.filename),
         changes: changes.map(
@@ -307,8 +317,9 @@ try {
         throw new Error('Site settings changed during preflight.')
     }
     const transactionID = await payload.db.beginTransaction()
-    if (!transactionID) throw new Error('A content publication transaction could not be started.')
-    const req = await createLocalReq({ req: { transactionID } }, payload)
+    // SQLite previews disable transactions; production PostgreSQL must remain atomic.
+    if (!transactionID && (release || databaseHost)) throw new Error('A content publication transaction could not be started.')
+    const req = await createLocalReq({ req: transactionID ? { transactionID } : {} }, payload)
     try {
       for (const item of uploads) {
         const created = await payload.create({
@@ -349,9 +360,9 @@ try {
           req,
           data: { ...settingsData, _status: 'published' },
         })
-      await payload.db.commitTransaction(transactionID)
+      if (transactionID) await payload.db.commitTransaction(transactionID)
     } catch (error) {
-      await payload.db.rollbackTransaction(transactionID)
+      if (transactionID) await payload.db.rollbackTransaction(transactionID)
       throw error
     }
     console.log(release ? `Production content published. Reviewed plan: ${digest}` : 'Local CMS update complete. No remote publication or deployment performed.')

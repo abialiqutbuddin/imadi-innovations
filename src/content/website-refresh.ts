@@ -471,7 +471,7 @@ export function refreshDocument(
           imagePosition: 'right',
           items: [
             { ...(previous?.items?.[0] || {}), title: 'Tijarat', description: 'Billing and inventory software for retailers and wholesalers, connecting sales, purchasing, stock, customer balances and supplier activity.' },
-            { ...(previous?.items?.[1] || {}), title: 'Tijarat HR Portal', description: 'A company workspace connecting employee records, attendance, leave, approvals and payroll for HR teams, managers and employees.' },
+            { ...(previous?.items?.[1] || {}), title: 'HR Portal', description: 'A company workspace connecting employee records, attendance, leave, approvals and payroll for HR teams, managers and employees.' },
           ],
           primaryAction: { label: 'Explore our own products', href: '/products' },
         }),
@@ -545,7 +545,9 @@ export function refreshDocument(
   }
   if (collection === 'projects') {
     const copy = (brandCopy.projects as Record<string, Content>)[document.slug]
+    const title = document.slug === 'tijarat-hr-portal' ? 'HR Portal' : document.title
     return {
+      ...(title !== document.title ? { title } : {}),
       ...(copy ? {
         summary: copy.summary,
         challenge: copy.challenge,
@@ -553,7 +555,7 @@ export function refreshDocument(
         content: textContent(copy.overview),
         seo: {
           ...document.seo,
-          title: `${document.title} - Software Case Study | Imadi Innovations`,
+          title: `${title} - Software Case Study | Imadi Innovations`,
           description: copy.seoDescription || copy.summary,
         },
       } : {}),
@@ -619,8 +621,8 @@ export function productPages(assets: RefreshAssets, endings: Content[]) {
   const hrDescription = brandCopy.heroes['hr-portal'].description
   const hrProduct = block('splitContent', {
     eyebrow: 'OUR PRODUCT · PEOPLE OPERATIONS',
-    title: 'Tijarat HR Portal',
-    description: 'Connect the people information behind your working day. Tijarat HR Portal brings employee records, attendance, requests and payroll into one company workspace, giving HR teams, managers and employees tools suited to their responsibilities.',
+    title: 'HR Portal',
+    description: 'Connect the people information behind your working day. HR Portal brings employee records, attendance, requests and payroll into one company workspace, giving HR teams, managers and employees tools suited to their responsibilities.',
     image: assets.hrDashboard,
     items: [
       { title: 'One employee record', description: 'Keep profiles, documents and assignments together, with employee access to the information and actions relevant to them.' },
@@ -647,7 +649,7 @@ export function productPages(assets: RefreshAssets, endings: Content[]) {
     makePage(
       'Our Own Products',
       'products',
-      'Explore Tijarat billing and inventory software and Tijarat HR Portal. Request a product demonstration, setup and licensing information.',
+      'Explore Tijarat billing and inventory software and HR Portal. Request a product demonstration, setup and licensing information.',
       [
         hero(
           brandCopy.heroes.products.title,
@@ -685,9 +687,9 @@ export function productPages(assets: RefreshAssets, endings: Content[]) {
       ],
     ),
     makePage(
-      'Tijarat HR Portal - HR & Payroll Software',
+      'HR Portal - HR & Payroll Software',
       'hr-portal',
-      'Connect employee records, attendance, leave and payroll with Tijarat HR Portal. People-management software developed by Imadi Innovations.',
+      'Connect employee records, attendance, leave and payroll with HR Portal. People-management software developed by Imadi Innovations.',
       [
         { ...hero(brandCopy.heroes['hr-portal'].title, brandCopy.heroes['hr-portal'].highlight, hrDescription, {
           label: 'Request an HR Portal demo',
@@ -759,7 +761,7 @@ export function hrPortalProject(
   endings: Content[],
 ) {
   return {
-    title: 'Tijarat HR Portal',
+    title: 'HR Portal',
     slug: 'tijarat-hr-portal',
     client: 'Imadi Innovations — own product',
     industry: 'Human resources',
@@ -773,7 +775,7 @@ export function hrPortalProject(
     sortOrder: 11,
     _status: 'published',
     seo: {
-      title: 'Tijarat HR Portal Case Study | Imadi Innovations',
+      title: 'HR Portal Case Study | Imadi Innovations',
       description:
         'How we built our HR product around company setup, employee profiles, attendance, approvals and payroll.',
     },
