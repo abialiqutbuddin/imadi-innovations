@@ -1,7 +1,7 @@
 import type { Document } from '@/lib/content'
-import { mediaURL, populated } from '@/lib/content'
+import { populated } from '@/lib/content'
 import { ArrowLink } from './Studio'
-import { Picture } from './ui'
+import { TijaratVideo } from './TijaratVideo'
 import { SocialIcon } from './Footer'
 
 export function WhatsAppLink({
@@ -55,30 +55,7 @@ export function TijaratHero({
           </div>
         </div>
         <div className="retail-stage">
-          <div className="retail-bars" aria-hidden>
-            <i />
-            <i />
-            <i />
-          </div>
-          <a
-            href={mediaURL(b.image, '/company/projects/tijarat-invoices.webp')}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={
-              ur ? 'بلوں کی تصویر بڑی کر کے دیکھیں' : 'Open the Tijarat invoice screen at full size'
-            }
-          >
-            <Picture
-              media={mediaURL(b.image)}
-              fallback="/company/projects/tijarat-invoices.webp"
-              priority
-              sizes="(max-width:850px) 90vw, 50vw"
-              alt={ur ? 'تجارت میں بلوں کی فہرست' : 'Tijarat invoice list'}
-            />
-          </a>
-          <a className="retail-more" href="#business-types">
-            {ur ? 'آپ کے کاروبار کے لیے' : 'Find your business type'} <span aria-hidden>↓</span>
-          </a>
+          <TijaratVideo ur={ur} />
         </div>
       </div>
     </section>
@@ -95,24 +72,25 @@ export function TijaratFeatures({ block: b }: { block: Document }) {
   return (
     <section className="studio-section retail-features" id={b.anchor}>
       <div className="studio-wrap">
-        <p className="overline">{b.eyebrow}</p>
         <h2>{b.title}</h2>
         <div className="retail-columns">
           {populated(b.items).map((item, i) => (
             <article className="reveal" key={item.id || item.title}>
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden
-              >
-                <path d={icons[i % icons.length]} />
-              </svg>
+              <div className="feature-icon">
+                <svg
+                  width="27"
+                  height="27"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d={icons[i % icons.length]} />
+                </svg>
+              </div>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
             </article>
@@ -123,11 +101,16 @@ export function TijaratFeatures({ block: b }: { block: Document }) {
   )
 }
 
-export function TijaratQuestions({ block: b }: { block: Document }) {
+export function TijaratQuestions({ block: b, ur }: { block: Document; ur: boolean }) {
   return (
     <section className="studio-section retail-questions" id={b.anchor}>
       <div className="studio-wrap">
-        <h2>{b.title}</h2>
+        <div>
+          <h2>{b.title}</h2>
+          <a className="studio-link" href="#tijarat-demo">
+            {ur ? 'ڈیمو اور قیمت' : 'Demo & pricing'} <span aria-hidden>↓</span>
+          </a>
+        </div>
         <div>
           {populated(b.items).map((item) => (
             <details key={item.id || item.title} name="tijarat-questions">

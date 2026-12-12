@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { StudioSculpture } from './StudioSculpture'
 import { mediaURL, populated, safeHref, type Document } from '@/lib/content'
 import { Picture } from './ui'
 
@@ -102,14 +103,7 @@ export function StudioHero({
   return (
     <>
       <section className="studio-hero" id={b.anchor || undefined}>
-        <svg className="studio-lines" viewBox="0 0 1100 620" preserveAspectRatio="none" aria-hidden>
-          {Array.from({ length: 32 }, (_, i) => (
-            <path
-              key={i}
-              d={`M0 ${650 + i * 3} C 310 ${620 - i * 6} 325 ${285 + i * 9} 515 ${318 + i * 7} S 820 ${160 + i * 9} 1120 ${-100 + i * 8}`}
-            />
-          ))}
-        </svg>
+        <StudioSculpture />
         <div className="studio-wrap studio-intro">
           <div className="studio-copy">
             <p className="overline">{b.eyebrow}</p>

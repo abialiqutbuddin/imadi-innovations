@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer'
 import { DraftBanner } from '@/components/Preview'
 import { StructuredData } from '@/components/StructuredData'
 import { defaultSharingImage, organizationSchema, siteOrigin } from '@/lib/seo'
+import { ScrollMotion } from '@/components/ScrollMotion'
 import { PageNavigation } from '@/components/PageNavigation'
 import './styles.css'
 import '@/components/figma-layout.css'
@@ -13,6 +14,7 @@ import '@/components/figma-motion.css'
 import '@/components/figma-revision.css'
 import '@/components/form-controls.css'
 import '@/components/site.css'
+import '@/components/studio-motion.css'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,6 +42,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         <PageNavigation />
+        <ScrollMotion />
         <StructuredData data={organizationSchema(settings)} />
         <a href="#main-content" className="skip-link">
           {settings.labels?.skipLink || 'Skip to content'}

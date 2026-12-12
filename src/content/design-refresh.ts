@@ -318,7 +318,7 @@ function tijaratLayout(
           images,
           title: 'Explore the app',
           description:
-            'Choose a screen to see Tijarat with sample data. Open the image for a closer look.',
+            'Choose a screen to see Tijarat with sample data. Zoom in for a closer look.',
         }
       }
       case 'contact':

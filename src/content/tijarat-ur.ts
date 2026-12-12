@@ -90,7 +90,7 @@ export function urduBlock(b: Document): Document {
     return {
       ...b,
       title: 'تجارت کی اصل اسکرینیں',
-      description: 'مثال کے لیے فرضی ریکارڈ دکھایا گیا ہے۔ تصویر بڑی کرنے کے لیے اس پر کلک کریں۔',
+      description: 'مثال کے لیے فرضی ریکارڈ دکھایا گیا ہے۔ اسکرین کی تفصیل دیکھنے کے لیے بڑا کریں۔',
       images: b.images?.map((item: Document) => ({
         ...item,
         caption: captions[item.image?.filename] || 'تجارت کی ڈیسک ٹاپ ایپ',

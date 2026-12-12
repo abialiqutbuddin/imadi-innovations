@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { StudioSculpture } from './StudioSculpture'
 import type { CSSProperties } from 'react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { mediaAlt, mediaURL, populated, safeHref, type Document } from '@/lib/content'
@@ -10,7 +11,7 @@ import { Products, StudioHero, Work } from './Studio'
 import { urduBlock } from '@/content/tijarat-ur'
 import { demoLink } from '@/lib/tijarat-demo'
 import { TijaratHero, TijaratFeatures, TijaratQuestions, WhatsAppLink } from './Tijarat'
-import { BusinessSelector, ScreenTour, TourProvider } from './TijaratDemo'
+import { ScreenTour } from './TijaratDemo'
 import { Process, Services } from './Explorers'
 import { ProductShowcase } from './ProductShowcase'
 import type { ContactFormLocator } from '@/lib/contact-form'
@@ -60,12 +61,18 @@ export function Blocks({
     context.pageSlug === 'home' && serviceBlock
       ? { ...context, capabilities: select(serviceBlock, context, 'services') }
       : context
+  // The business selector shares the gallery's inline preview on Tijarat.
+  const business =
+    context.pageSlug === 'tijarat'
+      ? blocks.find((b) => b.blockType === 'product' && b.anchor === 'business-types' && b.enabled !== false)
+      : undefined
   const body = (
     <>
       {blocks
         .filter(
           (b) =>
             b.enabled !== false &&
+            b !== business &&
             !(
               hasContact &&
               b.blockType === 'sharedSection' &&
@@ -77,15 +84,14 @@ export function Blocks({
             key={block.id || `${block.blockType}-${index}`}
             block={block}
             context={pageContext}
+            business={block.anchor === 'tijarat-screens' ? business : undefined}
             formOwner={formOwner}
           />
         ))}
     </>
   )
   return context.pageSlug === 'tijarat' && formOwner?.collection === 'pages' ? (
-    <TourProvider>
-      <div className="tijarat">{body}</div>
-    </TourProvider>
+    <div className="tijarat">{body}</div>
   ) : (
     body
   )
@@ -93,10 +99,12 @@ export function Blocks({
 
 function Block({
   block,
+  business,
   context,
   formOwner,
 }: {
   block: Document
+  business?: Document
   context: Document
   formOwner?: FormOwner
 }) {
@@ -108,13 +116,13 @@ function Block({
   const whatsapp = retail ? demoLink(ur ? 'ur' : 'en') : undefined
   if (retail) {
     if (b.blockType === 'hero') return <TijaratHero block={b} ur={ur} href={whatsapp} />
-    if (b.blockType === 'product' && b.anchor === 'business-types')
-      return <BusinessSelector ur={ur} block={b} />
     if (b.blockType === 'gallery' && b.anchor === 'tijarat-screens')
-      return <ScreenTour ur={ur} block={b} />
+      return (
+        <ScreenTour ur={ur} block={b} business={ur && business ? urduBlock(business) : business} />
+      )
     if (b.blockType === 'problems' && b.anchor === 'features') return <TijaratFeatures block={b} />
     if (b.blockType === 'problems' && b.anchor === 'tijarat-questions')
-      return <TijaratQuestions block={b} />
+      return <TijaratQuestions block={b} ur={ur} />
   }
   const sectionProps = {
     id: b.anchor || undefined,
@@ -213,6 +221,7 @@ function Block({
                 </>
               )}
             </div>
+            {(b.variant || 'split') === 'split' && !mediaURL(b.image) && <StudioSculpture />}
             {mediaURL(b.image) || brand ? (
               <Picture
                 media={b.image}

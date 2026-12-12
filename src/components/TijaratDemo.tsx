@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { mediaURL, populated, type Document } from '@/lib/content'
 import { getImageProps } from 'next/image'
 import { Picture } from './ui'
@@ -95,132 +95,153 @@ const businesses = [
   },
 ]
 
-type DemoProps = { block: Document; ur: boolean }
-const TourContext = createContext({
-  selected: 'tijarat-dashboard.webp',
-  select: (_file: string) => {},
-})
-export function TourProvider({ children }: { children: ReactNode }) {
+type TourProps = { block: Document; ur: boolean; business?: Document }
+
+const categories = [
+  {
+    label: ['All screens', 'تمام اسکرینیں'],
+    path: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    tasks: [],
+  },
+  ...businesses,
+]
+
+export function ScreenTour({ block: b, ur, business }: TourProps) {
+  const [category, setCategory] = useState(0)
   const [selected, select] = useState('tijarat-dashboard.webp')
-  return <TourContext.Provider value={{ selected, select }}>{children}</TourContext.Provider>
-}
-
-export function BusinessSelector({ block: b, ur }: DemoProps) {
-  const [active, setActive] = useState(0)
-  const { select } = useContext(TourContext)
-  return (
-    <section className="studio-section retail-business" id={b.anchor}>
-      <div className="studio-wrap">
-        <div>
-          <h2>{b.title}</h2>
-          <p>{b.description}</p>
-        </div>
-        <div>
-          <div className="business-options" data-active={active} role="group" aria-label={b.title}>
-            {businesses.map(({ label, path }, i) => (
-              <button
-                type="button"
-                key={label[0]}
-                aria-pressed={i === active}
-                onClick={() => setActive(i)}
-              >
-                <svg
-                  width="23"
-                  height="23"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  aria-hidden
-                >
-                  <path d={path} />
-                </svg>
-                {label[ur ? 1 : 0]}
-              </button>
-            ))}
-          </div>
-          <div className="business-panels" aria-live="polite">
-            {businesses.map(({ tasks, label }, index) => (
-              <ul
-                key={label[0]}
-                className="business-tasks"
-                inert={index !== active}
-                aria-hidden={index !== active}
-              >
-                {tasks.map(([key, en, text]) => {
-                  const file = 'tijarat-' + key + '.webp'
-                  return (
-                    <li key={key}>
-                      <a href="#tijarat-screens" onClick={() => select(file)}>
-                        {ur ? text : en}
-                        <span>
-                          {screens[file][ur ? 1 : 0]} <span aria-hidden>↓</span>
-                        </span>
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function ScreenTour({ block: b, ur }: DemoProps) {
-  const { selected, select } = useContext(TourContext)
+  const [zoomed, setZoomed] = useState(false)
   const order = Object.keys(screens)
-  const rank = (item: Document) =>
-    order.includes(item.image?.filename) ? order.indexOf(item.image.filename) : order.length
+  const rank = (item: Document) => {
+    const index = order.indexOf(item.image?.filename)
+    return index < 0 ? order.length : index
+  }
   const images = populated(b.images)
     .filter((item) => mediaURL(item.image))
     .sort((a, b) => rank(a) - rank(b))
-  const screen = images.find((item) => item.image.filename === selected) || images[0]
+  const tasks = categories[category].tasks
+  const choices =
+    category === 0
+      ? images
+      : tasks.flatMap(([key]) =>
+          images.filter((item) => item.image.filename === 'tijarat-' + key + '.webp'),
+        )
+  const visible = choices.length ? choices : images
+  const screen = visible.find((item) => item.image.filename === selected) || visible[0]
   if (!screen) return null
   const label = (item: Document) =>
     screens[item.image?.filename]?.[ur ? 1 : 0] ||
     (ur ? 'اسکرین ' : 'Screen ') + (images.indexOf(item) + 1)
+
   return (
     <section id={b.anchor} className="studio-section retail-tour">
-      <div className="studio-wrap">
-        <div>
-          <h2>{b.title}</h2>
-          <p>{b.description}</p>
+      <div className="studio-wrap" id={business?.anchor}>
+        <div className="tour-header">
+          <div>
+            <h2>{b.title}</h2>
+            <p>
+              {business?.description || (ur ? 'اسکرین منتخب کریں۔' : 'Choose a screen to explore.')}
+            </p>
+          </div>
+          {business && (
+            <div
+              className="business-options"
+              data-active={category}
+              role="group"
+              aria-label={business.title}
+            >
+              {categories.map(({ label, path }, i) => (
+                <button
+                  type="button"
+                  key={label[0]}
+                  aria-pressed={i === category}
+                  onClick={() => {
+                    if (category === i) return
+                    setCategory(i)
+                    select(i ? '' : 'tijarat-dashboard.webp')
+                    setZoomed(false)
+                  }}
+                >
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.65"
+                    strokeLinejoin="round"
+                    strokeLinecap="round"
+                    aria-hidden
+                  >
+                    <path d={path} />
+                  </svg>
+                  {label[ur ? 1 : 0]}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="tour-content">
           <div
+            className="screen-switch"
             role="group"
             aria-label={ur ? 'سافٹ ویئر کی اسکرینیں' : 'Application screens'}
-            className="screen-switch"
           >
-            {images.map((item) => (
-              <button
-                type="button"
-                key={item.id || item.image.filename}
-                aria-pressed={screen === item}
-                onClick={() => select(item.image.filename)}
-              >
-                {label(item)}
-              </button>
-            ))}
+            {visible.map((item) => {
+              const task = tasks.find(([key]) => item.image.filename === 'tijarat-' + key + '.webp')
+              return (
+                <button
+                  type="button"
+                  key={item.id || item.image.filename}
+                  aria-pressed={screen === item}
+                  onClick={() => {
+                    select(item.image.filename)
+                    setZoomed(false)
+                  }}
+                >
+                  <span>
+                    {label(item)}
+                    {task && <small>{task[ur ? 2 : 1]}</small>}
+                  </span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 20 20"
+                    stroke="currentColor"
+                    fill="none"
+                    strokeWidth="1.8"
+                    aria-hidden
+                  >
+                    <path d="M3 10h14m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              )
+            })}
           </div>
+          <ScreenPreview
+            screen={screen}
+            label={label}
+            ur={ur}
+            zoomed={zoomed}
+            toggleZoom={() => setZoomed(!zoomed)}
+          />
         </div>
-        <ScreenPreview screen={screen} label={label} ur={ur} />
       </div>
     </section>
   )
 }
 
-const tourSizes = '(max-width: 850px) 90vw, 54vw'
+const tourSizes = '(max-width: 850px) 90vw, 66vw'
 
 function ScreenPreview({
   screen,
+  zoomed,
+  toggleZoom,
   label,
   ur,
 }: {
   screen: Document
+  zoomed: boolean
+  toggleZoom: () => void
   label: (item: Document) => string
   ur: boolean
 }) {
@@ -261,30 +282,53 @@ function ScreenPreview({
   const error = pending && failed === target
   return (
     <figure aria-live="polite" aria-busy={pending && !error}>
-      <a
-        href={displayed}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={
-          ur
-            ? label(active) + ' کی تصویر بڑی کر کے دیکھیں'
-            : 'Open ' + label(active) + ' at full size'
-        }
+      <div className="tour-toolbar">
+        <span>{ur ? 'مثالی ڈیٹا' : 'Sample data'}</span>
+        <button type="button" onClick={toggleZoom} aria-pressed={zoomed}>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="2"
+            fill="none"
+            aria-hidden
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6M7 10h6" />
+            {!zoomed && <path d="M10 7v6" />}
+          </svg>
+          {zoomed ? (ur ? 'اصل سائز' : 'Fit to frame') : ur ? 'بڑا کریں' : 'Zoom in'}
+        </button>
+      </div>
+      <div
+        className="tour-canvas"
+        dir="ltr"
+        data-zoomed={zoomed}
+        tabIndex={zoomed ? 0 : undefined}
+        role="region"
+        aria-label={label(active)}
       >
-        {previous && (
-          <div className="tour-backdrop" key={mediaURL(previous.image)} aria-hidden>
-            <Picture media={mediaURL(previous.image)} alt="" sizes={tourSizes} />
+        <div className="tour-paper">
+          {previous && (
+            <div className="tour-backdrop" key={mediaURL(previous.image)} aria-hidden>
+              <Picture media={mediaURL(previous.image)} alt="" sizes={tourSizes} />
+            </div>
+          )}
+          <div
+            className={previous ? 'tour-current tour-enter' : 'tour-current'}
+            key={displayed}
+            onAnimationEnd={() => setPrevious(null)}
+          >
+            <Picture
+              media={displayed}
+              alt={active.caption || label(active)}
+              sizes={zoomed ? '1600px' : tourSizes}
+            />
           </div>
-        )}
-        <div
-          className={previous ? 'tour-current tour-enter' : 'tour-current'}
-          key={displayed}
-          onAnimationEnd={() => setPrevious(null)}
-        >
-          <Picture media={displayed} alt={active.caption || label(active)} sizes={tourSizes} />
+          {pending && !error && <span className="tour-loading" aria-hidden />}
         </div>
-        {pending && !error && <span className="tour-loading" aria-hidden />}
-      </a>
+      </div>
       <figcaption key={displayed}>
         {error
           ? ur

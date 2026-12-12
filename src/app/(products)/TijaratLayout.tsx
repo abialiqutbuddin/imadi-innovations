@@ -83,7 +83,6 @@ export async function TijaratLayout({
   const logo = blocks.find((b) => b.blockType === 'product')?.logo
   const whatsapp = demoLink(language)
   const links = [
-    ['business-types', ur ? 'کاروبار' : 'Business types'],
     ['features', ur ? 'خصوصیات' : 'Features'],
     ['tijarat-screens', ur ? 'اسکرینیں' : 'Explore the app'],
     ['tijarat-questions', ur ? 'عام سوالات' : 'FAQs'],
