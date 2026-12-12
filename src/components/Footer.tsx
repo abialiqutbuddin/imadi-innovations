@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Document } from '@/lib/content'
 import { mediaURL, safeHref } from '@/lib/content'
 
-function SocialIcon({ label }: { label: string }) {
+export function SocialIcon({ label }: { label: string }) {
   if (label === 'LinkedIn') return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" strokeWidth="1.5" /><path d="M7.5 10v7M7.5 7v.5M11 17v-7m0 3c0-4 6-4 6 0v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
   if (label === 'WhatsApp') return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.4 7.5L3 21l1.7-5.1A8.5 8.5 0 1 1 20.5 11.8Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /><path d="m8.3 7.5 1.5 2.6-1.1 1.1a8.2 8.2 0 0 0 4.1 4.1l1.1-1.1 2.6 1.5c-.4 1.8-1.9 2-3.3 1.5a11.9 11.9 0 0 1-6.4-6.4c-.5-1.4-.3-2.9 1.5-3.3Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" /></svg>
   return <span aria-hidden="true">{label.slice(0, 1)}</span>
@@ -18,7 +18,7 @@ export function Footer({ settings, services }: { settings: Document; services: D
           <Link href="/" aria-label="Home">
             <img src={mediaURL(settings.footer?.logo, '/figma/footer-mark.svg')} alt={settings.companyName} width={125} height={96} />
           </Link>
-          <p>{settings.description}</p>
+          <p>{settings.tagline || settings.description}</p>
           <div className="social-links">
             {(settings.socials || []).map((s: Document) => (
               <a href={safeHref(s.url, '/')} key={s.id || s.label} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}>
@@ -56,20 +56,6 @@ export function Footer({ settings, services }: { settings: Document; services: D
               <div><span>Visit us</span><p>{contact.address}</p></div>
             </div>
           </div>
-          <div className="footer-secondary">
-            <div className="footer-offerings">
-              <p className="footer-label">Work with Imadi</p>
-              <div>
-                <Link href="/services"><span>Custom software</span>Web, mobile &amp; desktop</Link>
-                <Link href="/projects"><span>Our work</span>Client software projects</Link>
-                <Link href="/products"><span>Our own products</span>Explore our software</Link>
-              </div>
-            </div>
-            <div className="footer-follow">
-              <p className="footer-label">Follow us</p>
-              <p>Follow our software projects, product updates and notes.</p>
-            </div>
-          </div>
         </div>
       </div>
       <div className="footer-bottom">
@@ -78,7 +64,6 @@ export function Footer({ settings, services }: { settings: Document; services: D
           <div><Link href="/privacy">{settings.labels?.privacyLabel || 'Privacy policy'}</Link><Link href="/contact">Contact</Link><Link href="/sitemap.xml">Sitemap</Link></div>
         </div>
       </div>
-      <p className="footer-wordmark" aria-hidden="true">{settings.companyName}</p>
     </footer>
   )
 }

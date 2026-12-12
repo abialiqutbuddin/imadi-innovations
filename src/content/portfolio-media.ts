@@ -7,6 +7,17 @@ export type PortfolioMedia = {
   credit: string
   cover?: boolean
 }
+export const tijaratTourAdditions: PortfolioMedia[] = [
+  ['dashboard', 'Compare net sales, gross profit and collections for the selected period.'],
+  ['customers', 'See who owes you money, check credit limits and record a payment.'],
+  ['movement', 'Trace each item from opening stock through purchases, sales and adjustments.'],
+  ['margin', 'Compare sales, cost and gross profit by date.'],
+  ['trial', 'Check opening balances, debits, credits and closing balances for each account.'],
+].map(([key, caption]) => ({
+  project: 'tijarat', filename: 'tijarat-' + key + '.webp', caption, alt: caption,
+  credit: ['dashboard','customers'].includes(key) ? 'Tijarat desktop portfolio, fictional demo company.' : 'Tijarat report preview, sample records, 3 December 2026.',
+}))
+
 export const portfolioMedia: PortfolioMedia[] = [
   {
     project: 'dockiship',
@@ -210,6 +221,7 @@ export const portfolioMedia: PortfolioMedia[] = [
       'Imadi Innovations portfolio screenshot archive, recovered from ExternalSSD/Downloads/Backup in December 2026.',
     cover: cover === true,
   })),
+  ...tijaratTourAdditions,
 ]
 
 /** Replace the old single login/composite captures, while retaining other editor images. */

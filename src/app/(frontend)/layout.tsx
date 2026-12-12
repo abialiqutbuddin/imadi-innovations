@@ -12,6 +12,7 @@ import '@/components/figma-layout.css'
 import '@/components/figma-motion.css'
 import '@/components/figma-revision.css'
 import '@/components/form-controls.css'
+import '@/components/site.css'
 
 export const dynamic = 'force-dynamic'
 

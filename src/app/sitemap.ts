@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { tijaratPaths } from '@/lib/tijarat-demo'
 import { siteOrigin } from '@/lib/seo'
 export const dynamic = 'force-dynamic'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -22,5 +23,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }))
     }),
   )
-  return groups.flat()
+  return groups
+    .flat()
+    .flatMap((entry) =>
+      entry.url === origin + tijaratPaths.en
+        ? Object.values(tijaratPaths).map((path) => ({
+            ...entry,
+            url: origin + path,
+            alternates: {
+              languages: { 'en-PK': origin + tijaratPaths.en, 'ur-PK': origin + tijaratPaths.ur },
+            },
+          }))
+        : [entry],
+    )
 }

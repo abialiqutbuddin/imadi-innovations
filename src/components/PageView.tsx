@@ -14,19 +14,32 @@ export async function pageMetadata(collection: string, slug: string): Promise<Me
   return documentMetadata(collection, document, settings)
 }
 
-export async function PageView({ slug }: { slug: string }) {
+export async function PageView({
+  slug,
+  language = 'en',
+}: {
+  slug: string
+  language?: 'en' | 'ur'
+}) {
   const [page, context, draft] = await Promise.all([
     getDocument('pages', slug),
-    getSiteContext(),
+    slug === 'tijarat' ? getSettings().then((settings) => ({ settings })) : getSiteContext(),
     draftMode(),
   ])
   if (!page) notFound()
   return draft.isEnabled ? (
-    <PreviewPage page={page} context={context} />
+    <PreviewPage page={page} context={{ ...context, language, formPreview: true }} />
   ) : (
     <>
-      <DocumentStructuredData collection="pages" document={page} />
-      <Blocks blocks={page.layout || []} context={context} formOwner={{ collection: 'pages', id: page.id }} />
+      <DocumentStructuredData
+        collection="pages"
+        document={language === 'ur' ? { ...page, slug: 'ur/tijarat', title: 'تجارت' } : page}
+      />
+      <Blocks
+        blocks={page.layout || []}
+        context={{ ...context, pageSlug: slug, language }}
+        formOwner={{ collection: 'pages', id: page.id }}
+      />
     </>
   )
 }

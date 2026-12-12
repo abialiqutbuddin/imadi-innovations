@@ -6,6 +6,12 @@ import { mediaAlt, mediaURL, populated, safeHref, type Document } from '@/lib/co
 import { Button, Eyebrow, Heading, Picture, SectionIntro } from './ui'
 import { ContactForm } from './ContactForm'
 import { ProjectFilter } from './ProjectFilter'
+import { Products, StudioHero, Work } from './Studio'
+import { urduBlock } from '@/content/tijarat-ur'
+import { demoLink } from '@/lib/tijarat-demo'
+import { TijaratHero, TijaratFeatures, TijaratQuestions, WhatsAppLink } from './Tijarat'
+import { BusinessSelector, ScreenTour, TourProvider } from './TijaratDemo'
+import { Process, Services } from './Explorers'
 import { ProductShowcase } from './ProductShowcase'
 import type { ContactFormLocator } from '@/lib/contact-form'
 
@@ -31,21 +37,85 @@ function select(block: Document, context: Document, key: string, limit = 100) {
   return (featured.length ? featured : items).slice(0, cap)
 }
 
-export function Blocks({ blocks, context, formOwner }: { blocks: Document[]; context: Document; formOwner?: FormOwner }) {
-  return (
+export function Blocks({
+  blocks,
+  context,
+  formOwner,
+}: {
+  blocks: Document[]
+  context: Document
+  formOwner?: FormOwner
+}) {
+  const serviceBlock = blocks.find((b) => b.blockType === 'services' && b.enabled !== false)
+  const hasContact = blocks.some(
+    (b) =>
+      b.enabled !== false &&
+      (b.blockType === 'contact' ||
+        (b.blockType === 'sharedSection' &&
+          b.section?.layout?.some(
+            (s: Document) => s.blockType === 'contact' && s.enabled !== false,
+          ))),
+  )
+  const pageContext =
+    context.pageSlug === 'home' && serviceBlock
+      ? { ...context, capabilities: select(serviceBlock, context, 'services') }
+      : context
+  const body = (
     <>
       {blocks
-        .filter((b) => b.enabled !== false)
+        .filter(
+          (b) =>
+            b.enabled !== false &&
+            !(
+              hasContact &&
+              b.blockType === 'sharedSection' &&
+              b.section?.slug === 'call-to-action'
+            ),
+        )
         .map((block, index) => (
-          <Block key={block.id || `${block.blockType}-${index}`} block={block} context={context} formOwner={formOwner} />
+          <Block
+            key={block.id || `${block.blockType}-${index}`}
+            block={block}
+            context={pageContext}
+            formOwner={formOwner}
+          />
         ))}
     </>
   )
+  return context.pageSlug === 'tijarat' && formOwner?.collection === 'pages' ? (
+    <TourProvider>
+      <div className="tijarat">{body}</div>
+    </TourProvider>
+  ) : (
+    body
+  )
 }
 
-function Block({ block: b, context, formOwner }: { block: Document; context: Document; formOwner?: FormOwner }) {
+function Block({
+  block,
+  context,
+  formOwner,
+}: {
+  block: Document
+  context: Document
+  formOwner?: FormOwner
+}) {
   const settings = context.settings || {}
   const labels = settings.labels || {}
+  const retail = context.pageSlug === 'tijarat'
+  const ur = retail && context.language === 'ur'
+  const b = ur ? urduBlock(block) : block
+  const whatsapp = retail ? demoLink(ur ? 'ur' : 'en') : undefined
+  if (retail) {
+    if (b.blockType === 'hero') return <TijaratHero block={b} ur={ur} href={whatsapp} />
+    if (b.blockType === 'product' && b.anchor === 'business-types')
+      return <BusinessSelector ur={ur} block={b} />
+    if (b.blockType === 'gallery' && b.anchor === 'tijarat-screens')
+      return <ScreenTour ur={ur} block={b} />
+    if (b.blockType === 'problems' && b.anchor === 'features') return <TijaratFeatures block={b} />
+    if (b.blockType === 'problems' && b.anchor === 'tijarat-questions')
+      return <TijaratQuestions block={b} />
+  }
   const sectionProps = {
     id: b.anchor || undefined,
     className: `section section--${b.blockType} theme--${b.theme || 'light'}`,
@@ -65,6 +135,10 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
       ) : null
     }
     case 'hero': {
+      if (context.pageSlug === 'home' && b.variant === 'brand')
+        return (
+          <StudioHero block={b} projects={context.projects} services={context.capabilities || []} />
+        )
       const brand = b.variant === 'brand'
       const editorial = b.variant === 'editorial'
       const heading = (
@@ -92,7 +166,9 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
           {b.description ? <p className="hero-description">{b.description}</p> : null}
           {b.proof?.length ? (
             <ul className="hero-proof">
-              {b.proof.map((p: Document) => <li key={p.id || p.text}>{p.text}</li>)}
+              {b.proof.map((p: Document) => (
+                <li key={p.id || p.text}>{p.text}</li>
+              ))}
             </ul>
           ) : null}
           <div className="button-group">
@@ -102,7 +178,11 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
               </Button>
             ) : null}
             {b.secondaryAction?.label ? (
-              <Button variant="dark" href={b.secondaryAction.href} meeting={b.secondaryAction.href === '/contact'}>
+              <Button
+                variant="dark"
+                href={b.secondaryAction.href}
+                meeting={b.secondaryAction.href === '/contact'}
+              >
                 {b.secondaryAction.label}
               </Button>
             ) : null}
@@ -126,7 +206,12 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
                   <div className="hero-heading">{heading}</div>
                   <div className="hero-details">{details}</div>
                 </>
-              ) : <>{heading}{details}</>}
+              ) : (
+                <>
+                  {heading}
+                  {details}
+                </>
+              )}
             </div>
             {mediaURL(b.image) || brand ? (
               <Picture
@@ -184,115 +269,29 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
         </section>
       )
     case 'services': {
-      const services = select(b, context, 'services')
-      return (
-        <section {...sectionProps}>
-          <div className="container">
-            <SectionIntro
-              {...b}
-              action={b.primaryAction}
-              titleDecoration={
-                <img
-                  className="heading-capsule"
-                  src="/figma/8039-1227-imgFrame21.png"
-                  alt=""
-                  width={180}
-                  height={80}
-                />
-              }
-            />
-            <div className="service-list">
-              {services.map((service) => (
-                <Link className="service-row" key={service.id} href={`/services/${service.slug}`}>
-                  <div>
-                    <h3>{service.title}</h3>
-                    <p>{service.summary}</p>
-                  </div>
-                  <div className="service-preview">
-                    <Picture
-                      media={service.heroImage}
-                      fallback="/figma/8039-1227-imgFrame42.png"
-                      alt=""
-                    />
-                  </div>
-                  <img
-                    className="service-arrow"
-                    src="/figma/8039-1227-imgFrame.svg"
-                    width={100}
-                    height={100}
-                    alt=""
-                    aria-hidden="true"
-                  />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+      const services = select(b, context, 'services').map(
+        ({ id, title, slug, summary, heroImage }) => ({
+          id,
+          title,
+          slug,
+          summary,
+          image: mediaURL(heroImage),
+        }),
       )
+      return <Services block={b} services={services} />
     }
     case 'projects': {
       const projects = select(b, context, 'projects', b.showFilters ? 100 : 3)
+      if (!b.showFilters) return <Work block={b} projects={projects} />
       return (
         <section {...sectionProps}>
           <div className="container">
             <SectionIntro {...b} action={b.primaryAction} />
-            {b.showFilters ? (
-              <ProjectFilter
-                projects={projects}
-                allLabel={labels.allFilter}
-                emptyLabel={labels.emptyProjects}
-              />
-            ) : (
-              <div className="featured-projects">
-                {projects.map((project) => (
-                  <article className="project-feature" key={project.id}>
-                    <div className="project-feature__copy">
-                      <Link href={`/projects/${project.slug}`}>
-                        <h3>{project.title}</h3>
-                      </Link>
-                      <p>{project.summary}</p>
-                      <div className="tags">
-                        {(project.categories || []).map((c: Document) => (
-                          <span key={c.id || c.label}>{c.label}</span>
-                        ))}
-                      </div>
-                      {project.testimonial && typeof project.testimonial === 'object' ? (
-                        <div className="project-endorsement">
-                          <Picture
-                            media={project.testimonial.photo}
-                            alt={project.testimonial.name}
-                          />
-                          <div>
-                            <p>{project.testimonial.name}</p>
-                            <small>
-                              {[project.testimonial.role, project.testimonial.company]
-                                .filter(Boolean)
-                                .join(', ')}
-                            </small>
-                          </div>
-                        </div>
-                      ) : (
-                        <Link className="text-link" href={`/projects/${project.slug}`}>
-                          {labels.projectReadMore || 'Explore project'}
-                          <span aria-hidden="true"> ↗</span>
-                        </Link>
-                      )}
-                    </div>
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="project-feature__image"
-                      aria-label={`${labels.projectReadMore || 'Explore'} ${project.title}`}
-                    >
-                      <Picture
-                        media={project.coverImage}
-                        fallback={project.fallbackImage}
-                        alt={project.title}
-                      />
-                    </Link>
-                  </article>
-                ))}
-              </div>
-            )}
+            <ProjectFilter
+              projects={projects}
+              allLabel={labels.allFilter}
+              emptyLabel={labels.emptyProjects}
+            />
           </div>
         </section>
       )
@@ -319,42 +318,7 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
             </div>
           </section>
         )
-      return (
-        <section {...sectionProps} className={`${sectionProps.className} process-section`}>
-          <Image
-            src={mediaURL(b.backgroundImage, '/figma/8062-182-imgImage5.png')}
-            alt=""
-            fill
-            sizes="100vw"
-            className="process-background"
-          />
-          <div className="container">
-            <SectionIntro {...b} title={b.title ? `${b.title} ` : b.title} action={b.primaryAction} />
-            <div className="process-grid">
-              {steps.map((step: Document, i: number) => (
-                <div
-                  className={`process-column process-column--${i + 1}`}
-                  key={step.id || step.title}
-                >
-                  <article className="process-card">
-                    <span>{step.number || `0${i + 1}`}</span>
-                    <div>
-                      <h3>{step.title}</h3>
-                      <p>{step.description}</p>
-                    </div>
-                  </article>
-                  <Picture
-                    media={b.image}
-                    fallback="/figma/8062-182-imgHeroSection.png"
-                    alt=""
-                    className="process-visual"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )
+      return <Process block={b} />
     }
     case 'product': {
       const composition = b.composition === 'dashboard'
@@ -368,7 +332,9 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
                 <Button href={b.primaryAction.href}>{b.primaryAction.label}</Button>
               ) : null}
             </div>
-            {composition && mediaURL(b.image) && secondary.some((item: Document) => mediaURL(item.image)) ? (
+            {composition &&
+            mediaURL(b.image) &&
+            secondary.some((item: Document) => mediaURL(item.image)) ? (
               <ProductShowcase image={b.image} secondaryImages={secondary} name={b.name} />
             ) : (
               <Picture media={b.image} className="product-image" alt={b.name} sizes="90vw" />
@@ -391,20 +357,35 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
       const testimonials = select(b, context, 'testimonials')
       // The design's sample quotes are not client endorsements. Until approved
       // quotes are selected, use the same card composition for actual work.
-      const stories = testimonials.length ? [] : populated(context.projects).filter((p) => mediaURL(p.coverImage)).slice(0, 5)
+      const stories = testimonials.length
+        ? []
+        : populated(context.projects)
+            .filter((p) => mediaURL(p.coverImage))
+            .slice(0, 5)
       if (!testimonials.length && !stories.length) return null
       return (
         <section {...sectionProps}>
           <div className="container">
             <SectionIntro {...b} centered />
           </div>
-          <div className="testimonial-strip" tabIndex={0} aria-label={stories.length ? 'Project stories' : b.title}>
+          <div
+            className="testimonial-strip"
+            tabIndex={0}
+            aria-label={stories.length ? 'Project stories' : b.title}
+          >
             {stories.map((project) => (
-              <Link className="testimonial-card project-story-card" key={project.id} href={`/projects/${project.slug}`}>
+              <Link
+                className="testimonial-card project-story-card"
+                key={project.id}
+                href={`/projects/${project.slug}`}
+              >
                 <Picture media={project.coverImage} alt={project.title} />
                 <div className="project-story-card__caption">
                   <p>{project.summary}</p>
-                  <div><h3>{project.title}</h3><span>Explore the project ↗</span></div>
+                  <div>
+                    <h3>{project.title}</h3>
+                    <span>Explore the project ↗</span>
+                  </div>
                 </div>
               </Link>
             ))}
@@ -433,7 +414,7 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
       return (
         <section {...sectionProps}>
           <div className="container">
-            <SectionIntro {...b} action={b.primaryAction} centered />
+            <SectionIntro {...b} action={b.primaryAction} />
             <div className="post-grid">
               {posts.map((post) => (
                 <article className="post-card" key={post.id}>
@@ -445,9 +426,11 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
                     <Link href={`/insights/${post.slug}`}>
                       <h3>{post.title}</h3>
                     </Link>
-                    <p>{post.excerpt}</p>
+                    {context.pageSlug !== 'home' && <p>{post.excerpt}</p>}
                     <div className="post-author">
-                      <span className="author-mark" aria-hidden="true"><img src="/figma/footer-mark.svg" alt="" width={40} height={32} /></span>
+                      <span className="author-mark" aria-hidden="true">
+                        <img src="/figma/footer-mark.svg" alt="" width={40} height={32} />
+                      </span>
                       <div>
                         <span>{post.author}</span>
                         <time dateTime={post.publishedAt}>
@@ -483,21 +466,31 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
               <Eyebrow>{b.eyebrow}</Eyebrow>
               <Heading title={b.title} highlight={b.highlight} as={page ? 'h1' : 'h2'} />
               <p className="contact-description">{b.description}</p>
-              <div className="contact-callout">
-                <div>
-                  <CalloutHeading>{b.cardTitle || settings.footer?.headline}</CalloutHeading>
-                  <Button href={b.cardButton?.href || settings.booking?.href || '/contact'}>
-                    {b.cardButton?.label || settings.booking?.label || 'Book a call'}
-                  </Button>
+              {retail ? (
+                whatsapp && (
+                  <div className="retail-contact">
+                    <h3>{b.cardTitle}</h3>
+                    <WhatsAppLink href={whatsapp} ur={ur} />
+                  </div>
+                )
+              ) : (
+                <div className="contact-callout">
+                  <div>
+                    <CalloutHeading>{b.cardTitle || settings.footer?.headline}</CalloutHeading>
+                    <Button href={b.cardButton?.href || settings.booking?.href || '/contact'}>
+                      {b.cardButton?.label || settings.booking?.label || 'Book a call'}
+                    </Button>
+                  </div>
+                  {mediaURL(b.cardImage) ? (
+                    <Picture media={b.cardImage} alt="" className="contact-callout__art" />
+                  ) : (
+                    <img src="/figma/8019-216-imgLogo.png" width={280} height={280} alt="" />
+                  )}
                 </div>
-                {mediaURL(b.cardImage) ? (
-                  <Picture media={b.cardImage} alt="" className="contact-callout__art" />
-                ) : (
-                  <img src="/figma/8019-216-imgLogo.png" width={280} height={280} alt="" />
-                )}
-              </div>
+              )}
             </div>
             <ContactForm
+              ur={ur}
               block={b}
               services={context.services || []}
               form={formOwner && b.id ? { ...formOwner, blockId: String(b.id) } : undefined}
@@ -524,9 +517,30 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
                       <span className="contact-channel__icon" aria-hidden="true">
                         <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
                           {item.link.href?.startsWith('tel:') ? (
-                            <path d="m10 5 4 6-3 3a22 22 0 0 0 7 7l3-3 6 4c-1 5-5 6-9 4A30 30 0 0 1 6 14C4 10 5 6 10 5Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                            <path
+                              d="m10 5 4 6-3 3a22 22 0 0 0 7 7l3-3 6 4c-1 5-5 6-9 4A30 30 0 0 1 6 14C4 10 5 6 10 5Z"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinejoin="round"
+                            />
                           ) : (
-                            <><rect x="4" y="7" width="24" height="18" rx="3" stroke="currentColor" strokeWidth="2" /><path d="m5 9 11 9L27 9" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></>
+                            <>
+                              <rect
+                                x="4"
+                                y="7"
+                                width="24"
+                                height="18"
+                                rx="3"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                              />
+                              <path
+                                d="m5 9 11 9L27 9"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinejoin="round"
+                              />
+                            </>
                           )}
                         </svg>
                       </span>
@@ -553,41 +567,29 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
       return (
         <section {...sectionProps}>
           <div className="container">
-            <SectionIntro eyebrow={b.eyebrow} title={b.title} highlight={b.highlight} centered />
             <div className="faq-grid">
-              <div className="faq-support">
-                {mediaURL(b.image) ? (
-                  <Picture media={b.image} alt={mediaAlt(b.image)} />
-                ) : (
-                  <div className="faq-brand-visual">
-                    <img src="/figma/8019-216-imgLogo.png" width={300} height={300} alt="" />
-                  </div>
-                )}
-                <div>
-                  <div>
-                    <h3>{b.supportTitle || 'Have more questions?'}</h3>
-                    <p>{b.supportDescription || settings.tagline}</p>
-                  </div>
-                  <Button
-                    href={
-                      b.action?.href ||
-                      b.primaryAction?.href ||
-                      settings.booking?.href ||
-                      '/contact'
-                    }
-                    variant="dark"
-                    meeting
-                  >
-                    {b.action?.label ||
-                      b.primaryAction?.label ||
-                      settings.booking?.label ||
-                      'Let’s talk'}
-                  </Button>
-                </div>
+              <div className="faq-info">
+                <SectionIntro eyebrow={b.eyebrow} title={b.title} highlight={b.highlight} />
+                {b.supportTitle && <h3>{b.supportTitle}</h3>}
+                {b.supportDescription && <p>{b.supportDescription}</p>}
+                <Link
+                  className="studio-link"
+                  href={safeHref(b.action?.href || b.primaryAction?.href || settings.booking?.href)}
+                >
+                  {b.action?.label ||
+                    b.primaryAction?.label ||
+                    settings.booking?.label ||
+                    'Let’s talk'}{' '}
+                  ↗
+                </Link>
               </div>
               <div className="faq-list">
                 {faqs.map((faq, i) => (
-                  <details key={faq.id} name={`faq-${b.id || faqs.map((item) => item.id).join('-')}`} open={i === 0}>
+                  <details
+                    key={faq.id}
+                    name={`faq-${b.id || faqs.map((item) => item.id).join('-')}`}
+                    open={i === 0}
+                  >
                     <summary>
                       {faq.question}
                       <span className="faq-plus" aria-hidden="true" />
@@ -643,9 +645,11 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
         </section>
       )
     case 'splitContent':
+      if (b.anchor === 'own-products') return <Products block={b} />
       return (
         <section {...sectionProps}>
           <div
+            data-product={context.pageSlug === 'products' ? b.primaryAction?.href : undefined}
             className={`container split-section ${b.imagePosition === 'left' ? 'split-section--reverse' : ''}`}
           >
             <div>
@@ -669,7 +673,11 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
                 </Button>
               ) : null}
             </div>
-            <Picture media={b.image} alt={b.title} />
+            <Picture
+              media={b.image}
+              alt={b.title}
+              priority={context.pageSlug === 'products' && b.primaryAction?.href === '/tijarat'}
+            />
           </div>
         </section>
       )
@@ -685,8 +693,12 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
         <section {...sectionProps}>
           <div className="container">
             <SectionIntro {...b} />
-            {collection ? <p className="gallery-help">Select a screenshot to open the full image.</p> : null}
-            <div className={`image-gallery ${hasPortraits ? 'image-gallery--screens' : ''} ${collection ? 'image-gallery--collection' : ''}`}>
+            {collection ? (
+              <p className="gallery-help">Select a screenshot to open the full image.</p>
+            ) : null}
+            <div
+              className={`image-gallery ${hasPortraits ? 'image-gallery--screens' : ''} ${collection ? 'image-gallery--collection' : ''}`}
+            >
               {(b.images || []).map((item: Document) => (
                 <figure
                   key={item.id || mediaURL(item.image)}
@@ -701,8 +713,18 @@ function Block({ block: b, context, formOwner }: { block: Document; context: Doc
                       : undefined
                   }
                 >
-                  <a className="gallery-open" href={mediaURL(item.image)} target="_blank" rel="noopener noreferrer" aria-label={`Open screenshot: ${item.caption || mediaAlt(item.image, 'Application screen')} (new tab)`}>
-                    <Picture media={item.image} alt={item.caption} sizes={collection ? '(max-width: 760px) 90vw, 45vw' : '90vw'} />
+                  <a
+                    className="gallery-open"
+                    href={mediaURL(item.image)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open screenshot: ${item.caption || mediaAlt(item.image, 'Application screen')} (new tab)`}
+                  >
+                    <Picture
+                      media={item.image}
+                      alt={item.caption}
+                      sizes={collection ? '(max-width: 760px) 90vw, 45vw' : '90vw'}
+                    />
                   </a>
                   {item.caption ? <figcaption>{item.caption}</figcaption> : null}
                 </figure>

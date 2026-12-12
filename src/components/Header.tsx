@@ -77,9 +77,13 @@ export function Header({ settings }: { settings: Document }) {
           ) : null}
         </nav>
         <div className="header-booking">
-          <Button href={settings.booking?.href || '/contact'}>
-            {settings.booking?.label || 'Book a call'}
-          </Button>
+          {pathname === '/tijarat' ? (
+            <Button href="#tijarat-demo">Request a demo</Button>
+          ) : (
+            <Button href={settings.booking?.href || '/contact'}>
+              {settings.booking?.label || 'Book a call'}
+            </Button>
+          )}
         </div>
       </div>
     </header>

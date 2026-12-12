@@ -31,7 +31,9 @@ export default async function CaseStudy({ params }: Props) {
   const ending = (project.sections || []).filter((section: Document) => !['process', 'richContent'].includes(section.blockType))
   const overview = project.content?.root?.children || []
   const richText = (children: Document[]) => ({ ...project.content, root: { ...project.content?.root, children } })
-  const firstImage = project.gallery?.[0]?.image || project.coverImage
+  const firstImage = project.gallery?.find((item: Document) =>
+    mediaURL(item.image) && mediaURL(item.image) !== mediaURL(project.coverImage) && item.image.width >= item.image.height
+  )?.image
   return (
     <>
       <DocumentStructuredData collection="projects" document={project} />
@@ -99,17 +101,17 @@ export default async function CaseStudy({ params }: Props) {
       <div className="case-body">
         <section className="case-overview">
           <div className="case-overview__copy">
-            <p className="case-kicker">// About the project</p>
+            <p className="overline">About the project</p>
             <h2>{workflow[0]?.title || project.title}</h2>
             <FormattedText data={richText(overview.slice(0, 1))} />
           </div>
-          <Picture media={firstImage} alt={project.title} className="case-overview__image" sizes="75vw" />
+          <Picture media={firstImage} alt={project.title} className="case-overview__image" sizes="(max-width:760px) 90vw, 46vw" />
         </section>
         {overview.length > 1 ? (
-          <section className="case-context">
-            <h2 className="case-kicker">// {project.title}</h2>
+          <details className="case-context">
+            <summary>More about {project.title}</summary>
             <FormattedText data={richText(overview.slice(1))} />
-          </section>
+          </details>
         ) : null}
         {project.challenge || project.solution ? (
           <section className="case-challenges-section">

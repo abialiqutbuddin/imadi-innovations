@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { getDocument, getSiteContext } from '@/lib/cms'
 import { Blocks, FormattedText } from '@/components/Blocks'
-import { Eyebrow, Heading } from '@/components/ui'
+import { Heading } from '@/components/ui'
 import { pageMetadata } from '@/components/PageView'
 import { populated, type Document } from '@/lib/content'
 import { DocumentStructuredData } from '@/components/StructuredData'
@@ -62,17 +62,12 @@ export default async function ServicePage({ params }: Props) {
       highlight: service.highlight,
       description: service.summary,
       image: service.heroImage,
-      proof: populated(service.tags)
-        .filter((tag) => tag.label)
-        .map((tag) => ({ text: tag.label })),
+
       primaryAction: {
         label: context.settings.booking?.label,
         href: context.settings.booking?.href,
       },
     },
-    ...(service.statistics?.length
-      ? [{ blockType: 'stats', theme: 'dark', items: service.statistics }]
-      : []),
   ]
   return (
     <div className="service-page">
@@ -86,20 +81,24 @@ export default async function ServicePage({ params }: Props) {
       {service.benefits?.length ? (
         <section className="section service-benefits">
           <div className="container">
-            <div className="benefit-grid">
-              <div className="service-benefits__intro">
-                <Eyebrow>{service.eyebrow}</Eyebrow>
-                <Heading title="What we build." highlight="Why it matters." />
-                {service.content ? <FormattedText data={service.content} /> : null}
-              </div>
-              {service.benefits.map((b: Document, index: number) => (
-                <article className="service-benefit-card" key={b.id || b.title}>
-                  <span className="benefit-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <div><h3>{b.title}</h3>
-                  {b.description ? <p>{b.description}</p> : null}</div>
+            <Heading title="What we build" />
+            <div className="service-highlights">
+              {service.benefits.slice(0, 3).map((item: Document) => (
+                <article key={item.id || item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
                 </article>
               ))}
             </div>
+            {service.content || service.benefits.length > 3 ? (
+              <details className="service-more">
+                <summary>More about {service.title}</summary>
+                {service.benefits.slice(3).map((item: Document) => (
+                  <p key={item.id || item.title}><strong>{item.title}.</strong> {item.description}</p>
+                ))}
+                <FormattedText data={service.content} />
+              </details>
+            ) : null}
           </div>
         </section>
       ) : null}

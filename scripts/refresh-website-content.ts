@@ -3,9 +3,11 @@
  * Apply to the local preview: npm run content:refresh -- --apply
  * Production: --release generates a plan; --release --apply-reviewed <sha256>
  * publishes only that exact reviewed plan on the dedicated Imadi production host.
+ * Use --design=site and --design=tijarat as separate scoped layout refreshes.
  * Add --only-hr-portal to limit publication to the existing HR product surfaces.
  */
 import path from 'node:path'
+import { designRefresh } from '../src/content/design-refresh'
 import { mkdir, writeFile, access, readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import nextEnv from '@next/env'
@@ -29,7 +31,10 @@ import { projectStoryFields } from '../src/content/project-case-studies'
 nextEnv.loadEnvConfig(process.cwd())
 const release = process.argv.includes('--release')
 const hrPortalOnly = process.argv.includes('--only-hr-portal')
-const scope = hrPortalOnly ? 'hr-portal' : 'website'
+const design = process.argv.find(arg => arg.startsWith('--design='))?.slice(9)
+if (design !== undefined && (!['site', 'tijarat'].includes(design) || hrPortalOnly))
+  throw new Error('Choose one design pass, --design=site or --design=tijarat.')
+const scope = design ? 'design-' + design : hrPortalOnly ? 'hr-portal' : 'website'
 const reviewedIndex = process.argv.indexOf('--apply-reviewed')
 const approvedDigest = reviewedIndex >= 0 ? process.argv[reviewedIndex + 1] || '' : ''
 const apply = process.argv.includes('--apply') || reviewedIndex >= 0
@@ -102,7 +107,7 @@ try {
   })) as Data
   const uploads: Data[] = []
   const media = new Map(records.media.map((item) => [item.filename, item.id]))
-  const sourceMedia = hrPortalOnly ? portfolioMedia.filter((item) => item.project === 'tijarat-hr-portal') : portfolioMedia
+  const sourceMedia = design === 'tijarat' ? portfolioMedia.filter((item) => item.project === 'tijarat') : design ? [] : hrPortalOnly ? portfolioMedia.filter((item) => item.project === 'tijarat-hr-portal') : portfolioMedia
   for (const item of sourceMedia) {
     await access(path.resolve('public/company/projects', item.filename))
     if (!media.has(item.filename)) {
@@ -153,95 +158,105 @@ try {
     enabled: true,
     section: item!.id,
   }))
-  for (const collection of [
-    'pages',
-    'services',
-    'projects',
-    'shared-sections',
-  ] as CollectionSlug[]) {
-    for (const current of records[collection]) {
-      const update = refreshDocument(collection, current, assets)
-      if (collection === 'projects') {
-        const extra = projectPortfolioMedia(current.slug)
-        if (extra.length) {
-          const cover = extra.find((item) => item.cover)
-          if (cover) update.coverImage = media.get(cover.filename)
-          const currentGallery = current.gallery || []
-          const curatedIDs = new Set(extra.map((item) => String(media.get(item.filename))))
-          const legacyIDs = new Set(
-            (legacyPortfolioFiles[current.slug] || []).map((filename) =>
-              String(media.get(filename)),
-            ),
-          )
-          const retained = currentGallery.filter(
-            (row: Data) => !curatedIDs.has(String(row.image)) && !legacyIDs.has(String(row.image)),
-          )
-          update.gallery = [
-            ...extra.map((item) => ({
-              ...(currentGallery.find(
-                (row: Data) => String(row.image) === String(media.get(item.filename)),
-              ) || {}),
-              image: media.get(item.filename),
-              caption: item.caption,
-            })),
-            ...retained,
-          ]
-        }
-        // Preserve the case-study section order and append only the newly researched paragraphs.
-        if (['dockiship', 'eclinicassist'].includes(current.slug)) {
-          const story = projectStoryFields(current.slug, endings)!
-          update.content = story.content
-          const detailedStory = story.sections.find(
-            (section) => section.blockType === 'richContent',
-          )!
-          update.sections = (update.sections || current.sections || []).map((section: Data) =>
-            section.blockType === 'richContent' && section.eyebrow === 'A CLOSER LOOK'
-              ? { ...section, content: detailedStory.content }
-              : section,
-          )
-        }
+  if (design) {
+    for (const collection of ['pages', 'shared-sections'] as const) {
+      for (const current of records[collection]) {
+        if ((design === 'tijarat') !== (current.slug === 'tijarat')) continue
+        const update = designRefresh(collection, current, records, media)
+        if (update.layout) plan(collection, current.slug, update, current)
       }
-      if (Object.keys(update).length) plan(collection, current.slug, update, current)
     }
-  }
-  for (const page of productPages(assets, endings))
-    plan(
+  } else {
+    for (const collection of [
       'pages',
-      page.slug,
-      page,
-      records.pages.find((item) => item.slug === page.slug),
-    )
-  const webService = records.services.find((item) => item.slug === 'custom-web-software')
-  if (!webService) throw new Error('The Custom Web Software service is missing.')
-  if (!records.projects.some((item) => item.slug === 'tijarat-hr-portal')) {
-    const project = hrPortalProject(assets, webService.id, endings)
-    plan('projects', project.slug, project)
-  }
-  for (const [index, faq] of faqs.entries()) {
-    const previousQuestion = faq.question === 'Can our team manage the software after launch?'
-      ? 'Will we be able to update this website ourselves?'
-      : null
-    const current = records.faqs.find((item) => item.question === faq.question || item.question === previousQuestion)
-    plan(
-      'faqs',
-      faq.question,
-      current
-        ? { question: faq.question, answer: faq.answer }
-        : { ...faq, featured: true, sortOrder: index, _status: 'published' },
-      current,
-    )
-  }
-  for (const post of postSeeds) {
-    const current = records.posts.find((item) => item.slug === post.slug)
-    if (current) plan('posts', post.slug, { excerpt: post.excerpt }, current)
+      'services',
+      'projects',
+      'shared-sections',
+    ] as CollectionSlug[]) {
+      for (const current of records[collection]) {
+        const update = refreshDocument(collection, current, assets)
+        if (collection === 'projects') {
+          const extra = projectPortfolioMedia(current.slug)
+          if (extra.length) {
+            const cover = extra.find((item) => item.cover)
+            if (cover) update.coverImage = media.get(cover.filename)
+            const currentGallery = current.gallery || []
+            const curatedIDs = new Set(extra.map((item) => String(media.get(item.filename))))
+            const legacyIDs = new Set(
+              (legacyPortfolioFiles[current.slug] || []).map((filename) =>
+                String(media.get(filename)),
+              ),
+            )
+            const retained = currentGallery.filter(
+              (row: Data) => !curatedIDs.has(String(row.image)) && !legacyIDs.has(String(row.image)),
+            )
+            update.gallery = [
+              ...extra.map((item) => ({
+                ...(currentGallery.find(
+                  (row: Data) => String(row.image) === String(media.get(item.filename)),
+                ) || {}),
+                image: media.get(item.filename),
+                caption: item.caption,
+              })),
+              ...retained,
+            ]
+          }
+          // Preserve the case-study section order and append only the newly researched paragraphs.
+          if (['dockiship', 'eclinicassist'].includes(current.slug)) {
+            const story = projectStoryFields(current.slug, endings)!
+            update.content = story.content
+            const detailedStory = story.sections.find(
+              (section) => section.blockType === 'richContent',
+            )!
+            update.sections = (update.sections || current.sections || []).map((section: Data) =>
+              section.blockType === 'richContent' && section.eyebrow === 'A CLOSER LOOK'
+                ? { ...section, content: detailedStory.content }
+                : section,
+            )
+          }
+        }
+        if (Object.keys(update).length) plan(collection, current.slug, update, current)
+      }
+    }
+    for (const page of productPages(assets, endings))
+      plan(
+        'pages',
+        page.slug,
+        page,
+        records.pages.find((item) => item.slug === page.slug),
+      )
+    const webService = records.services.find((item) => item.slug === 'custom-web-software')
+    if (!webService) throw new Error('The Custom Web Software service is missing.')
+    if (!records.projects.some((item) => item.slug === 'tijarat-hr-portal')) {
+      const project = hrPortalProject(assets, webService.id, endings)
+      plan('projects', project.slug, project)
+    }
+    for (const [index, faq] of faqs.entries()) {
+      const previousQuestion = faq.question === 'Can our team manage the software after launch?'
+        ? 'Will we be able to update this website ourselves?'
+        : null
+      const current = records.faqs.find((item) => item.question === faq.question || item.question === previousQuestion)
+      plan(
+        'faqs',
+        faq.question,
+        current
+          ? { question: faq.question, answer: faq.answer }
+          : { ...faq, featured: true, sortOrder: index, _status: 'published' },
+        current,
+      )
+    }
+    for (const post of postSeeds) {
+      const current = records.posts.find((item) => item.slug === post.slug)
+      if (current) plan('posts', post.slug, { excerpt: post.excerpt }, current)
+    }
   }
   const settingsData = refreshSettings(settings)
   const settingsChanged = !equal(
     Object.fromEntries(Object.keys(settingsData).map((key) => [key, settings[key]])),
     settingsData,
   )
-  const updateSettings = !hrPortalOnly && settingsChanged && settings._status === 'published'
-  if (!hrPortalOnly && settingsChanged && !updateSettings) skippedDrafts.push('site-settings')
+  const updateSettings = !design && !hrPortalOnly && settingsChanged && settings._status === 'published'
+  if (!design && !hrPortalOnly && settingsChanged && !updateSettings) skippedDrafts.push('site-settings')
   const planData = {
     uploads: await Promise.all(uploads.map(async (item) => ({
       ...item,

@@ -18,11 +18,13 @@ export function ContactForm({
   services,
   form,
   preview = false,
+  ur = false,
 }: {
   block: Document
   services: Document[]
   form?: ContactFormLocator
   preview?: boolean
+  ur?: boolean
 }) {
   const fields = useMemo(() => resolveContactFields(block, services), [block, services])
   const [state, setState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
@@ -120,16 +122,18 @@ export function ContactForm({
           (entry): entry is [string, string] => typeof entry[1] === 'string',
         )
         const fieldErrors = Object.fromEntries(
-          serverErrors.filter(([key]) =>
-            fields.some((field) => field.key === key),
-          ),
+          serverErrors.flatMap(([key, error]) => {
+            const field = fields.find((candidate) => candidate.key === key)
+            return field ? [[key, ur ? field.validationMessage || validationSummary : error]] : []
+          }),
         )
         const formChanged = serverErrors.some(([key]) => !fields.some((field) => field.key === key))
         setErrors(fieldErrors)
         failureMessage = formChanged
-          ? 'This form has changed. Please refresh and try again.'
+          ? ur ? 'فارم تبدیل ہو گیا ہے۔ صفحہ دوبارہ کھولیں۔' : 'This form has changed. Please refresh and try again.'
           : Object.keys(fieldErrors).length
             ? validationSummary
+            : ur ? (response.status === 429 ? 'کچھ دیر بعد دوبارہ کوشش کریں۔' : failureMessage)
             : result.error || result.message || failureMessage
         throw new Error(failureMessage)
       }
@@ -236,6 +240,7 @@ export function ContactForm({
           <input
             {...inputProps}
             type={field.type}
+            dir={ur && field.type === 'email' ? 'ltr' : undefined}
             value={String(value)}
             placeholder={field.placeholder}
             autoComplete={field.type === 'email' ? 'email' : field.type === 'tel' ? 'tel' : field.key === 'name' ? 'name' : field.key === 'company' ? 'organization' : undefined}

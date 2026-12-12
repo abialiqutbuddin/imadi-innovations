@@ -11,7 +11,13 @@ export function PreviewPage({ page, context }: { page: Document; context: Docume
     serverURL: process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3100',
     depth: 3,
   })
-  return <Blocks blocks={data.layout || []} context={context} formOwner={{ collection: 'pages', id: data.id }} />
+  return (
+    <Blocks
+      blocks={data.layout || []}
+      context={{ ...context, pageSlug: data.slug }}
+      formOwner={{ collection: 'pages', id: data.id }}
+    />
+  )
 }
 
 export function DraftBanner({ labels = {} }: { labels?: Document }) {
