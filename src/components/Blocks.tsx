@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { StudioSculpture } from './StudioSculpture'
-import type { CSSProperties } from 'react'
+import { Fragment, Suspense, type CSSProperties } from 'react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { mediaAlt, mediaURL, populated, safeHref, type Document } from '@/lib/content'
 import { Button, Eyebrow, Heading, Picture, SectionIntro } from './ui'
@@ -12,6 +12,8 @@ import { urduBlock } from '@/content/tijarat-ur'
 import { demoLink } from '@/lib/tijarat-demo'
 import { TijaratHero, TijaratFeatures, TijaratQuestions, WhatsAppLink } from './Tijarat'
 import { ScreenTour } from './TijaratDemo'
+import { TijaratDevices } from './TijaratTrial'
+import { TijaratPricing } from './TijaratPricing'
 import { Process, Services } from './Explorers'
 import { ProductShowcase } from './ProductShowcase'
 import type { ContactFormLocator } from '@/lib/contact-form'
@@ -64,37 +66,61 @@ export function Blocks({
   // The business selector shares the gallery's inline preview on Tijarat.
   const business =
     context.pageSlug === 'tijarat'
-      ? blocks.find((b) => b.blockType === 'product' && b.anchor === 'business-types' && b.enabled !== false)
+      ? blocks.find(
+          (b) => b.blockType === 'product' && b.anchor === 'business-types' && b.enabled !== false,
+        )
       : undefined
+  const active = blocks.filter(
+    (b) =>
+      b.enabled !== false &&
+      b !== business &&
+      !(hasContact && b.blockType === 'sharedSection' && b.section?.slug === 'call-to-action'),
+  )
+  const isTijarat = context.pageSlug === 'tijarat' && formOwner?.collection === 'pages'
+  // Put the interactive gallery directly after the introduction on the product page.
+  if (isTijarat) {
+    const gallery = active.findIndex((b) => b.anchor === 'tijarat-screens')
+    const hero = active.findIndex((b) => b.blockType === 'hero')
+    if (hero >= 0 && gallery > hero + 1) active.splice(hero + 1, 0, ...active.splice(gallery, 1))
+  }
+  const urdu = context.language === 'ur'
+  // Keep pricing reachable even when the editor hides the gallery or FAQs.
+  const beforePlans = active.find(
+    (block) => block.anchor === 'tijarat-questions' || block.blockType === 'contact',
+  )
+  const offer = isTijarat && (
+    <>
+      <TijaratDevices ur={urdu} />
+      <section className="studio-section trial-pricing" id="tijarat-pricing">
+        <Suspense
+          fallback={
+            <p className="studio-wrap" role="status">
+              {urdu ? 'قیمتیں لوڈ ہو رہی ہیں…' : 'Loading prices…'}
+            </p>
+          }
+        >
+          <TijaratPricing ur={urdu} catalogue={context.tijaratPlans} />
+        </Suspense>
+      </section>
+    </>
+  )
   const body = (
     <>
-      {blocks
-        .filter(
-          (b) =>
-            b.enabled !== false &&
-            b !== business &&
-            !(
-              hasContact &&
-              b.blockType === 'sharedSection' &&
-              b.section?.slug === 'call-to-action'
-            ),
-        )
-        .map((block, index) => (
+      {active.map((block, index) => (
+        <Fragment key={block.id || `${block.blockType}-${index}`}>
+          {block === beforePlans && offer}
           <Block
-            key={block.id || `${block.blockType}-${index}`}
             block={block}
             context={pageContext}
             business={block.anchor === 'tijarat-screens' ? business : undefined}
             formOwner={formOwner}
           />
-        ))}
+        </Fragment>
+      ))}
+      {!beforePlans && offer}
     </>
   )
-  return context.pageSlug === 'tijarat' && formOwner?.collection === 'pages' ? (
-    <div className="tijarat">{body}</div>
-  ) : (
-    body
-  )
+  return isTijarat ? <div className="tijarat">{body}</div> : body
 }
 
 function Block({
@@ -115,7 +141,7 @@ function Block({
   const b = ur ? urduBlock(block) : block
   const whatsapp = retail ? demoLink(ur ? 'ur' : 'en') : undefined
   if (retail) {
-    if (b.blockType === 'hero') return <TijaratHero block={b} ur={ur} href={whatsapp} />
+    if (b.blockType === 'hero') return <TijaratHero block={b} ur={ur} />
     if (b.blockType === 'gallery' && b.anchor === 'tijarat-screens')
       return (
         <ScreenTour ur={ur} block={b} business={ur && business ? urduBlock(business) : business} />
@@ -465,6 +491,29 @@ function Block({
     case 'contact': {
       const page = b.variant === 'page'
       const CalloutHeading = page ? 'h2' : 'h3'
+      const form = (
+        <ContactForm
+          ur={ur}
+          block={b}
+          services={context.services || []}
+          form={formOwner && b.id ? { ...formOwner, blockId: String(b.id) } : undefined}
+          preview={context.formPreview === true}
+        />
+      )
+      if (retail && whatsapp) {
+        return (
+          <section id={b.anchor} className="trial-help">
+            <div className="studio-wrap">
+              <h2>{ur ? 'ڈیمو دیکھنا چاہتے ہیں؟' : 'Prefer a guided demo?'}</h2>
+              <WhatsAppLink href={whatsapp} ur={ur} />
+              <details>
+                <summary>{ur ? 'ای میل سے درخواست کریں' : 'Request by email'}</summary>
+                {form}
+              </details>
+            </div>
+          </section>
+        )
+      }
       return (
         <section
           {...sectionProps}
@@ -475,36 +524,21 @@ function Block({
               <Eyebrow>{b.eyebrow}</Eyebrow>
               <Heading title={b.title} highlight={b.highlight} as={page ? 'h1' : 'h2'} />
               <p className="contact-description">{b.description}</p>
-              {retail ? (
-                whatsapp && (
-                  <div className="retail-contact">
-                    <h3>{b.cardTitle}</h3>
-                    <WhatsAppLink href={whatsapp} ur={ur} />
-                  </div>
-                )
-              ) : (
-                <div className="contact-callout">
-                  <div>
-                    <CalloutHeading>{b.cardTitle || settings.footer?.headline}</CalloutHeading>
-                    <Button href={b.cardButton?.href || settings.booking?.href || '/contact'}>
-                      {b.cardButton?.label || settings.booking?.label || 'Book a call'}
-                    </Button>
-                  </div>
-                  {mediaURL(b.cardImage) ? (
-                    <Picture media={b.cardImage} alt="" className="contact-callout__art" />
-                  ) : (
-                    <img src="/figma/8019-216-imgLogo.png" width={280} height={280} alt="" />
-                  )}
+              <div className="contact-callout">
+                <div>
+                  <CalloutHeading>{b.cardTitle || settings.footer?.headline}</CalloutHeading>
+                  <Button href={b.cardButton?.href || settings.booking?.href || '/contact'}>
+                    {b.cardButton?.label || settings.booking?.label || 'Book a call'}
+                  </Button>
                 </div>
-              )}
+                {mediaURL(b.cardImage) ? (
+                  <Picture media={b.cardImage} alt="" className="contact-callout__art" />
+                ) : (
+                  <img src="/figma/8019-216-imgLogo.png" width={280} height={280} alt="" />
+                )}
+              </div>
             </div>
-            <ContactForm
-              ur={ur}
-              block={b}
-              services={context.services || []}
-              form={formOwner && b.id ? { ...formOwner, blockId: String(b.id) } : undefined}
-              preview={context.formPreview === true}
-            />
+            {form}
           </div>
         </section>
       )

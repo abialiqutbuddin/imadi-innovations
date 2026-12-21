@@ -7,7 +7,47 @@ import type { Language } from '@/lib/tijarat-demo'
 const folder = '/company/tijarat-video/'
 const durations = { en: '1:00', ur: '0:27' }
 
-export function TijaratVideo({ ur }: { ur: boolean }) {
+export function TijaratVideoDialog({ ur }: { ur: boolean }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState(false)
+  const title = ur ? 'ویڈیو دیکھیں' : 'Watch demo'
+  return (
+    <>
+      <button
+        type="button"
+        className="tour-watch"
+        aria-haspopup="dialog"
+        onClick={() => {
+          setOpen(true)
+          dialog.current?.showModal()
+        }}
+      >
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+          <path d="M4 2v12l10-6Z" />
+        </svg>
+        {title}
+      </button>
+      <dialog
+        ref={dialog}
+        className="tour-dialog"
+        aria-label={title}
+        onClose={() => setOpen(false)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close()
+        }}
+      >
+        <div>
+          <button className="tour-close" type="button" onClick={() => dialog.current?.close()}>
+            {ur ? 'بند کریں' : 'Close'} ×
+          </button>
+          {open && <TijaratVideo ur={ur} />}
+        </div>
+      </dialog>
+    </>
+  )
+}
+
+function TijaratVideo({ ur }: { ur: boolean }) {
   const language = ur ? 'ur' : 'en'
   const [clip, setClip] = useState<Language>(language)
   const [started, setStarted] = useState(false)

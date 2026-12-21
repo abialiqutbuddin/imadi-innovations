@@ -7,6 +7,7 @@ import { documentMetadata } from '@/lib/seo'
 import { Blocks } from './Blocks'
 import { PreviewPage } from './Preview'
 import { DocumentStructuredData } from './StructuredData'
+import { getTijaratPlans } from '@/lib/tijarat-pricing'
 
 export async function pageMetadata(collection: string, slug: string): Promise<Metadata> {
   const [document, settings] = await Promise.all([getDocument(collection, slug), getSettings()])
@@ -23,7 +24,9 @@ export async function PageView({
 }) {
   const [page, context, draft] = await Promise.all([
     getDocument('pages', slug),
-    slug === 'tijarat' ? getSettings().then((settings) => ({ settings })) : getSiteContext(),
+    slug === 'tijarat'
+      ? getSettings().then((settings) => ({ settings, tijaratPlans: getTijaratPlans() }))
+      : getSiteContext(),
     draftMode(),
   ])
   if (!page) notFound()
