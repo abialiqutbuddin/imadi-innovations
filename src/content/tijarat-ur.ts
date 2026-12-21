@@ -63,10 +63,10 @@ export function urduBlock(b: Document): Document {
     return {
       ...b,
       eyebrow: 'پاکستان کے دکانداروں اور ہول سیل کاروبار کے لیے',
-      title: 'بل بنائیں، اسٹاک دیکھیں۔',
-      highlight: 'ادھار کا حساب رکھیں۔',
+      title: 'آپ کی دکان کی بلنگ اور اسٹاک',
+      highlight: null,
       description:
-        'تجارت میں بلنگ، اسٹاک اور گاہکوں کے کھاتے ایک جگہ سنبھالیں۔ انٹرنیٹ بند ہو تب بھی اپنے کمپیوٹر پر بل بناتے رہیں۔',
+        'بل بنائیں، اسٹاک دیکھیں اور ادھار کا حساب رکھیں۔ ڈیسک ٹاپ ایپ پر انٹرنیٹ کے بغیر بھی بل بنا سکتے ہیں۔',
       primaryAction: demo,
       secondaryAction: { label: 'ایپ دیکھیں', href: '#tijarat-screens' },
     }

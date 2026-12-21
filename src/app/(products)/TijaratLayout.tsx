@@ -3,12 +3,12 @@ import type { Metadata } from 'next'
 import { getDocument, getSettings } from '@/lib/cms'
 import { mediaURL, type Document } from '@/lib/content'
 import { documentMetadata, organizationSchema, siteOrigin } from '@/lib/seo'
-import { demoLink, tijaratPaths, type Language } from '@/lib/tijarat-demo'
+import { tijaratPaths, type Language } from '@/lib/tijarat-demo'
 import { DraftBanner } from '@/components/Preview'
 import { StructuredData } from '@/components/StructuredData'
 import { Picture } from '@/components/ui'
-import { WhatsAppLink } from '@/components/Tijarat'
-import { LanguageSwitch, MobileDemo } from '@/components/TijaratDemo'
+import { TijaratAppLink } from '@/components/TijaratTrialActions'
+import { LanguageSwitch } from '@/components/TijaratDemo'
 import '../(frontend)/styles.css'
 import '@/components/figma-layout.css'
 import '@/components/figma-motion.css'
@@ -30,7 +30,7 @@ export async function tijaratMetadata(language: Language): Promise<Metadata> {
             ...page.seo,
             title: 'تجارت | دکان اور ہول سیل کے لیے بلنگ اور اسٹاک سافٹ ویئر',
             description:
-              'بل بنائیں، اسٹاک دیکھیں اور ادھار کا حساب رکھیں۔ انٹرنیٹ کے بغیر بھی ڈیسک ٹاپ پر بلنگ کریں۔ ڈیمو اور قیمت کے لیے واٹس ایپ پر رابطہ کریں۔',
+              'بل بنائیں، اسٹاک دیکھیں اور ادھار کا حساب رکھیں۔ انٹرنیٹ کے بغیر بھی ڈیسک ٹاپ پر بلنگ کریں۔ 14 دن مفت آزمائیں، کارڈ کی ضرورت نہیں۔',
           },
         }
       : page,
@@ -81,12 +81,10 @@ export async function TijaratLayout({
   const ur = language === 'ur'
   const blocks: Document[] = page?.layout?.filter((b: Document) => b.enabled !== false) || []
   const logo = blocks.find((b) => b.blockType === 'product')?.logo
-  const whatsapp = demoLink(language)
   const links = [
-    ['features', ur ? 'خصوصیات' : 'Features'],
     ['tijarat-screens', ur ? 'اسکرینیں' : 'Explore the app'],
+    ['tijarat-pricing', ur ? 'قیمتیں' : 'Pricing'],
     ['tijarat-questions', ur ? 'عام سوالات' : 'FAQs'],
-    ['tijarat-demo', ur ? 'ڈیمو اور قیمت' : 'Demo & pricing'],
   ]
   return (
     <html lang={language} dir={ur ? 'rtl' : 'ltr'} data-scroll-behavior="smooth">
@@ -98,7 +96,7 @@ export async function TijaratLayout({
         {draft.isEnabled && <DraftBanner labels={settings.labels} />}
         <header className="product-nav">
           <div className="studio-wrap">
-            <a className="retail-brand" href="#main-content">
+            <a className="retail-brand" href="#main-content" aria-label="Tijarat">
               <Picture
                 className="retail-mark"
                 media={mediaURL(logo)}
@@ -112,17 +110,18 @@ export async function TijaratLayout({
             <nav aria-label={ur ? 'تجارت' : 'Tijarat'}>
               {links.map(
                 ([anchor, label]) =>
-                  blocks.some((b) => b.anchor === anchor) && (
+                  (anchor === 'tijarat-pricing' || blocks.some((b) => b.anchor === anchor)) && (
                     <a key={anchor} href={'#' + anchor}>
                       {label}
                     </a>
                   ),
               )}
             </nav>
-            <MobileDemo>
-              <WhatsAppLink href={whatsapp} ur={ur} compact />
-            </MobileDemo>
             <LanguageSwitch language={language} />
+            <TijaratAppLink ur={ur} route="login" placement="header" />
+            <TijaratAppLink ur={ur} placement="header">
+              {ur ? 'مفت آزمائیں' : 'Start free trial'}
+            </TijaratAppLink>
           </div>
         </header>
         <main id="main-content">{children}</main>

@@ -1,18 +1,10 @@
 import type { Document } from '@/lib/content'
 import { populated } from '@/lib/content'
-import { ArrowLink } from './Studio'
-import { TijaratVideo } from './TijaratVideo'
+import { TijaratVideoDialog } from './TijaratVideo'
 import { SocialIcon } from './Footer'
+import { TijaratAppLink } from './TijaratTrialActions'
 
-export function WhatsAppLink({
-  href,
-  ur,
-  compact = false,
-}: {
-  href: string
-  ur: boolean
-  compact?: boolean
-}) {
+export function WhatsAppLink({ href, ur }: { href: string; ur: boolean }) {
   return (
     <a
       aria-label={ur ? 'واٹس ایپ پر ڈیمو لیں' : 'WhatsApp for a demo'}
@@ -22,80 +14,69 @@ export function WhatsAppLink({
       rel="noopener noreferrer"
     >
       <SocialIcon label="WhatsApp" />
-      {compact ? (ur ? 'ڈیمو' : 'Demo') : ur ? 'واٹس ایپ پر ڈیمو لیں' : 'WhatsApp for a demo'}
+      {ur ? 'واٹس ایپ پر ڈیمو لیں' : 'WhatsApp for a demo'}
     </a>
   )
 }
 
-export function TijaratHero({
-  block: b,
-  ur,
-  href,
-}: {
-  block: Document
-  ur: boolean
-  href?: string
-}) {
+export function TijaratHero({ block: b, ur }: { block: Document; ur: boolean }) {
+  // Published pages can still have the original launch headline. Preserve custom CMS edits.
+  const original =
+    !ur && b.title === 'Bill customers. Track stock.' && b.highlight === 'Know who owes you.'
   return (
     <section className="retail-hero" id={b.anchor || undefined}>
-      <div className="studio-wrap studio-intro">
-        <div className="studio-copy">
-          <p className="overline">{b.eyebrow}</p>
-          <h1>
-            {b.title} <span>{b.highlight}</span>
-          </h1>
-          <p>{b.description}</p>
-          <div className="studio-actions">
-            {href ? (
-              <WhatsAppLink ur={ur} href={href} />
-            ) : (
-              <ArrowLink action={b.primaryAction} solid />
-            )}
-            <ArrowLink action={b.secondaryAction} />
-          </div>
+      <div className="studio-wrap">
+        <h1>
+          {original
+            ? 'Billing and stock for your shop'
+            : [b.title, b.highlight].filter(Boolean).join(' ')}
+        </h1>
+        <p>
+          {original || ur ? (
+            <>
+              <span className="trial-desktop-intro">
+                {ur
+                  ? b.description
+                  : 'Make invoices, track stock and see what customers owe you. Use Tijarat online or keep billing offline with the desktop app.'}
+              </span>
+              <span className="trial-mobile-intro">
+                {ur
+                  ? 'کمپیوٹر پر آن لائن یا آف لائن بل بنائیں۔ موبائل ایپ پر آپ صرف فروخت، اسٹاک اور بقایا جات دیکھ سکتے ہیں۔'
+                  : 'Bill on your computer, even offline with the desktop app. The mobile app is view-only for sales, stock and balances.'}
+              </span>
+            </>
+          ) : (
+            b.description
+          )}
+        </p>
+        <div className="trial-actions">
+          <TijaratAppLink ur={ur} placement="hero">
+            {ur ? '14 دن مفت آزمائیں' : 'Try free for 14 days'}
+          </TijaratAppLink>
+          <TijaratVideoDialog ur={ur} />
         </div>
-        <div className="retail-stage">
-          <TijaratVideo ur={ur} />
+        <div className="trial-reassurance">
+          {ur ? 'کارڈ یا ادائیگی کی ضرورت نہیں۔' : 'No card or payment required.'}{' '}
+          <a href="#tijarat-pricing">{ur ? 'قیمتیں دیکھیں' : 'See pricing'}</a>
         </div>
       </div>
     </section>
   )
 }
 
-const icons = [
-  'M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2Zm4-12h6m-6 5h3',
-  'M3 7l9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5',
-  'M6 3h14v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 16a2 2 0 0 1 2-2h14M9 8h6M9 12h4',
-  'M3 3V21H21 M8 16V11 M13 16V5 M18 16V8',
-]
 export function TijaratFeatures({ block: b }: { block: Document }) {
   return (
     <section className="studio-section retail-features" id={b.anchor}>
       <div className="studio-wrap">
         <h2>{b.title}</h2>
-        <div className="retail-columns">
-          {populated(b.items).map((item, i) => (
-            <article className="reveal" key={item.id || item.title}>
-              <div className="feature-icon">
-                <svg
-                  width="27"
-                  height="27"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden
-                >
-                  <path d={icons[i % icons.length]} />
-                </svg>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
+        <dl>
+          {populated(b.items).map((item) => (
+            <div key={item.id || item.title}>
+              <dt>{item.title}</dt>
+              <dd>{item.description}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   )
@@ -108,14 +89,44 @@ export function TijaratQuestions({ block: b, ur }: { block: Document; ur: boolea
         <div>
           <h2>{b.title}</h2>
           <a className="studio-link" href="#tijarat-demo">
-            {ur ? 'ڈیمو اور قیمت' : 'Demo & pricing'} <span aria-hidden>↓</span>
+            {ur ? 'مدد چاہیے؟' : 'Need a hand?'} <span aria-hidden>↓</span>
           </a>
         </div>
         <div>
+          <details name="tijarat-questions">
+            <summary>{ur ? 'مفت آزمائش کیسے شروع کروں؟' : 'How do I start my free trial?'}</summary>
+            <p>
+              {ur
+                ? 'مفت آزمائش کے لنک پر کلک کریں، اکاؤنٹ بنائیں اور اپنے رابطے کی تصدیق کریں۔ پلان منتخب کرتے وقت مفت آزمائش چنیں۔ کارڈ یا ادائیگی کی ضرورت نہیں۔'
+                : 'Follow the free trial link, create an account and verify your contact details. Choose Free Trial when you see the plans. No card or payment is required.'}
+            </p>
+          </details>
+          <details name="tijarat-questions">
+            <summary>{ur ? '14 دن کے بعد کیا ہوگا؟' : 'What happens after 14 days?'}</summary>
+            <p>
+              {ur
+                ? 'استعمال جاری رکھنے کے لیے بامعاوضہ پلان منتخب کریں۔ خود بخود کوئی رقم نہیں کٹے گی۔'
+                : 'Choose a paid plan to continue using Tijarat. You won’t be charged automatically.'}{' '}
+              <a href="#tijarat-pricing">{ur ? 'قیمتیں دیکھیں' : 'See pricing'}.</a>
+            </p>
+          </details>
           {populated(b.items).map((item) => (
             <details key={item.id || item.title} name="tijarat-questions">
               <summary>{item.title}</summary>
-              <p>{item.description}</p>
+              <p>
+                {['How much does Tijarat cost?', 'تجارت سافٹ ویئر کی قیمت کیا ہے؟'].includes(
+                  item.title,
+                ) ? (
+                  <>
+                    {ur
+                      ? 'ماہانہ اور سالانہ پلانز اوپر دیکھیں۔ FBR اور دیگر اضافی سہولیات کی قیمت الگ ہو سکتی ہے۔'
+                      : 'Compare the monthly and yearly plans above. FBR and other optional add-ons may cost extra.'}{' '}
+                    <a href="#tijarat-pricing">{ur ? 'پلانز دیکھیں' : 'View plans'}.</a>
+                  </>
+                ) : (
+                  item.description
+                )}
+              </p>
             </details>
           ))}
         </div>
