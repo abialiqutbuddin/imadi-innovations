@@ -106,6 +106,14 @@ export function ScreenTour({ block: b, ur, business }: TourProps) {
   const label = (item: Document) =>
     screens[item.image?.filename]?.[ur ? 1 : 0] ||
     (ur ? 'اسکرین ' : 'Screen ') + (images.indexOf(item) + 1)
+  const chooseScreen = (filename: string) => {
+    select(filename)
+    setZoomed(false)
+  }
+  const moveScreen = (step: -1 | 1) => {
+    const next = (visible.indexOf(screen) + step + visible.length) % visible.length
+    chooseScreen(visible[next].image.filename)
+  }
 
   return (
     <section id={b.anchor} className="retail-tour" aria-label={b.title}>
@@ -117,10 +125,7 @@ export function ScreenTour({ block: b, ur, business }: TourProps) {
                 type="button"
                 key={item.image.filename}
                 aria-pressed={screen === item}
-                onClick={() => {
-                  select(item.image.filename)
-                  setZoomed(false)
-                }}
+                onClick={() => chooseScreen(item.image.filename)}
               >
                 {label(item)}
               </button>
@@ -130,10 +135,7 @@ export function ScreenTour({ block: b, ur, business }: TourProps) {
             className="tour-picker"
             aria-label={ur ? 'اسکرین منتخب کریں' : 'Choose a screen'}
             value={screen.image.filename}
-            onChange={(e) => {
-              select(e.target.value)
-              setZoomed(false)
-            }}
+            onChange={(e) => chooseScreen(e.target.value)}
           >
             {visible.map((item) => (
               <option key={item.image.filename} value={item.image.filename}>
@@ -146,10 +148,7 @@ export function ScreenTour({ block: b, ur, business }: TourProps) {
               className="tour-more"
               aria-label={ur ? 'مزید اسکرینیں' : 'More screens'}
               value={visible.slice(0, 5).includes(screen) ? '' : screen.image.filename}
-              onChange={(e) => {
-                select(e.target.value)
-                setZoomed(false)
-              }}
+              onChange={(e) => chooseScreen(e.target.value)}
             >
               <option value="" disabled>
                 {ur ? 'مزید' : 'More'}
@@ -168,8 +167,7 @@ export function ScreenTour({ block: b, ur, business }: TourProps) {
               value={category}
               onChange={(e) => {
                 setCategory(Number(e.target.value))
-                select('')
-                setZoomed(false)
+                chooseScreen('')
               }}
             >
               {categories.map(({ label }, i) => (
@@ -191,6 +189,7 @@ export function ScreenTour({ block: b, ur, business }: TourProps) {
           ur={ur}
           zoomed={zoomed}
           toggleZoom={() => setZoomed(!zoomed)}
+          navigate={visible.length > 1 ? moveScreen : undefined}
         />
       </div>
     </section>
@@ -203,6 +202,7 @@ function ScreenPreview({
   screen,
   zoomed,
   toggleZoom,
+  navigate,
   task,
   label,
   ur,
@@ -211,6 +211,7 @@ function ScreenPreview({
   zoomed: boolean
   task?: string
   toggleZoom: () => void
+  navigate?: (step: -1 | 1) => void
   label: (item: Document) => string
   ur: boolean
 }) {
@@ -251,34 +252,60 @@ function ScreenPreview({
   const error = pending && failed === target
   return (
     <figure aria-live="polite" aria-busy={pending && !error}>
-      <div
-        className="tour-canvas"
-        dir="ltr"
-        data-zoomed={zoomed}
-        tabIndex={zoomed ? 0 : undefined}
-        role="region"
-        aria-label={label(active)}
-      >
-        <div className="tour-paper">
-          {previous && (
-            <div className="tour-backdrop" key={mediaURL(previous.image)} aria-hidden>
-              <Picture media={mediaURL(previous.image)} alt="" sizes={tourSizes} />
+      <div className="tour-stage">
+        <div
+          className="tour-canvas"
+          dir="ltr"
+          data-zoomed={zoomed}
+          tabIndex={zoomed ? 0 : undefined}
+          role="region"
+          aria-label={label(active)}
+        >
+          <div className="tour-paper">
+            {previous && (
+              <div className="tour-backdrop" key={mediaURL(previous.image)} aria-hidden>
+                <Picture media={mediaURL(previous.image)} alt="" sizes={tourSizes} />
+              </div>
+            )}
+            <div
+              className={previous ? 'tour-current tour-enter' : 'tour-current'}
+              key={displayed}
+              onAnimationEnd={() => setPrevious(null)}
+            >
+              <Picture
+                priority
+                media={displayed}
+                alt={active.caption || label(active)}
+                sizes={zoomed ? '1600px' : tourSizes}
+              />
             </div>
-          )}
-          <div
-            className={previous ? 'tour-current tour-enter' : 'tour-current'}
-            key={displayed}
-            onAnimationEnd={() => setPrevious(null)}
-          >
-            <Picture
-              priority
-              media={displayed}
-              alt={active.caption || label(active)}
-              sizes={zoomed ? '1600px' : tourSizes}
-            />
+            {pending && !error && <span className="tour-loading" aria-hidden />}
           </div>
-          {pending && !error && <span className="tour-loading" aria-hidden />}
         </div>
+        {navigate && (
+          <>
+            <button
+              className="tour-chevron tour-chevron--previous"
+              type="button"
+              aria-label={ur ? 'پچھلی اسکرین' : 'Previous screen'}
+              onClick={() => navigate(-1)}
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m15 5-7 7 7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <button
+              className="tour-chevron tour-chevron--next"
+              type="button"
+              aria-label={ur ? 'اگلی اسکرین' : 'Next screen'}
+              onClick={() => navigate(1)}
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m9 5 7 7-7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </>
+        )}
       </div>
       <div className="tour-toolbar">
         <div>{ur ? 'مثالی ڈیٹا' : 'Sample data'}</div>

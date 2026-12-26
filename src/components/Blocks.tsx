@@ -504,12 +504,20 @@ function Block({
         return (
           <section id={b.anchor} className="trial-help">
             <div className="studio-wrap">
-              <h2>{ur ? 'ڈیمو دیکھنا چاہتے ہیں؟' : 'Prefer a guided demo?'}</h2>
-              <WhatsAppLink href={whatsapp} ur={ur} />
-              <details>
-                <summary>{ur ? 'ای میل سے درخواست کریں' : 'Request by email'}</summary>
+              <div className="trial-help__intro">
+                <h2>{ur ? 'ڈیمو دیکھنا چاہتے ہیں؟' : 'Prefer a guided demo?'}</h2>
+                <WhatsAppLink href={whatsapp} ur={ur} />
+              </div>
+              <div className="trial-help__email">
+                <h3 className="trial-help__email-label">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.7" />
+                    <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {ur ? 'ای میل سے درخواست کریں' : 'Request by email'}
+                </h3>
                 {form}
-              </details>
+              </div>
             </div>
           </section>
         )
